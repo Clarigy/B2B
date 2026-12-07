@@ -1,22 +1,31 @@
-import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import {
-  createForwardContractWorkflow,
-  CreateForwardContractInput,
-} from "../../../workflows/forward-contract"
+import { createForwardContractWorkflow } from "../../../workflows/forward-contract"
+import { CONTRACT_LIST_FIELDS, withComputed } from "../../utils/forward-contracts"
+import type { AdminCreateForwardContractType } from "./validators"
 
-export async function GET(req: MedusaRequest, res: MedusaResponse) {
+export const GET = async (
+  req: AuthenticatedMedusaRequest,
+  res: MedusaResponse<{ forward_contracts: any[]; count: number }>
+) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
-  const { data } = await query.graph({
+  const { data, metadata } = await query.graph({
     entity: "forward_contract",
-    fields: ["*", "events.*", "seller.name", "customer.email", "product.title"],
+    fields: CONTRACT_LIST_FIELDS,
+    pagination: { order: { created_at: "DESC" }, skip: 0, take: 200 },
   })
-  res.json({ forward_contracts: data })
+  res.json({
+    forward_contracts: data.map((c) => withComputed(c, "admin")),
+    count: metadata?.count ?? data.length,
+  })
 }
 
-export async function POST(req: MedusaRequest<CreateForwardContractInput>, res: MedusaResponse) {
+export const POST = async (
+  req: AuthenticatedMedusaRequest<AdminCreateForwardContractType>,
+  res: MedusaResponse<{ forward_contract: any }>
+) => {
   const { result } = await createForwardContractWorkflow(req.scope).run({
-    input: { ...req.body, actor: (req as any).auth_context?.actor_id },
+    input: { ...req.validatedBody, actor: req.auth_context.actor_id },
   })
   res.status(201).json({ forward_contract: result })
 }

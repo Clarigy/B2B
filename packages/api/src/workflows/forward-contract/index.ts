@@ -8,7 +8,7 @@ import { createRemoteLinkStep } from "@medusajs/medusa/core-flows"
 import { Modules } from "@medusajs/framework/utils"
 import { FORWARD_CONTRACT_MODULE } from "../../modules/forward-contract"
 import type ForwardContractModuleService from "../../modules/forward-contract/service"
-import type { TransitionInput } from "../../modules/forward-contract/service"
+import type { ContractActorType, TransitionInput } from "../../modules/forward-contract/service"
 
 export type CreateForwardContractInput = {
   seller_id: string
@@ -63,14 +63,29 @@ export const createForwardContractWorkflow = createWorkflow(
 
 const transitionStep = createStep(
   "transition-forward-contract",
-  async (input: { id: string } & TransitionInput, { container }) => {
+  async (input: TransitionWorkflowInput, { container }) => {
     const svc: ForwardContractModuleService = container.resolve(FORWARD_CONTRACT_MODULE)
-    const { id, ...rest } = input
-    return new StepResponse(await svc.transition(id, rest))
+    const { id, actor_type, ...rest } = input
+    return new StepResponse(await svc.transition(id, rest, actor_type ?? "admin"))
   }
 )
 
+export type TransitionWorkflowInput = { id: string; actor_type?: ContractActorType } & TransitionInput
+
 export const transitionForwardContractWorkflow = createWorkflow(
   "transition-forward-contract",
-  (input: { id: string } & TransitionInput) => new WorkflowResponse(transitionStep(input))
+  (input: TransitionWorkflowInput) => new WorkflowResponse(transitionStep(input))
+)
+
+const addNoteStep = createStep(
+  "add-forward-contract-note",
+  async (input: { id: string; note: string; actor?: string }, { container }) => {
+    const svc: ForwardContractModuleService = container.resolve(FORWARD_CONTRACT_MODULE)
+    return new StepResponse(await svc.addNote(input.id, input.note, input.actor))
+  }
+)
+
+export const addForwardContractNoteWorkflow = createWorkflow(
+  "add-forward-contract-note",
+  (input: { id: string; note: string; actor?: string }) => new WorkflowResponse(addNoteStep(input))
 )

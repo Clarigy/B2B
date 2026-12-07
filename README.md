@@ -14,11 +14,17 @@ Estado: **prueba de concepto**. Base: [Mercur](https://github.com/mercurjs/mercu
 | `packages/api/src/workflows/forward-contract` | Flujos de creación y cambio de estado | Propio |
 | `packages/api/src/api/admin/forward-contracts` | API admin: `GET/POST /admin/forward-contracts`, `POST /admin/forward-contracts/:id/transition` | Propio |
 | `packages/api/src/modules/company` | Empresas compradoras y empleados con límite de gasto | Copiado del [Medusa B2B Starter](https://github.com/medusajs/b2b-starter) (MIT) |
+| `packages/api/src/api/vendor/forward-contracts` | API del vendedor: lista, detalle, crear, cancelar o iniciar cosecha, notas (solo sus contratos) | Propio |
+| `apps/vendor/src/routes/forward-contracts` | Pantallas del vendedor: lista, nuevo contrato, detalle con seguimiento | Propio |
+| `apps/admin/src/routes/forward-contracts` | Pantallas del operador: lista de toda la bolsa, detalle, registro de entrega y liquidación | Propio |
+| `packages/api/src/scripts/seed-agro.ts` | Datos de demostración: cooperativa, compradores y contratos en varios estados | Propio |
 | `packages/api/src/scripts/poc-agro.ts` | Escenario de prueba completo (café del Huila) | Propio |
 
 ## Ciclo del contrato forward
 
-`proposed → accepted → advance_paid → in_progress → delivered → settled`, con salidas `cancelled` (antes del anticipo) y `defaulted` (después). Cualquier otra transición se rechaza. Al entregar se calcula el valor final con el ajuste por calidad y el saldo pendiente descontando el anticipo.
+`proposed → accepted → advance_paid → in_progress → delivered → settled`, con salidas `cancelled` (antes del anticipo) y `defaulted` (después). Cualquier otra transición se rechaza.
+
+Quién puede mover cada estado: el vendedor solo cancela mientras está propuesto e inicia la cosecha después del anticipo; el operador (admin) puede hacer todas las transiciones, incluida la entrega con peso y ajuste por calidad. Ambos pueden agregar notas de seguimiento. Al entregar se calcula el valor final con el ajuste por calidad y el saldo pendiente descontando el anticipo.
 
 ## Correr en local
 
@@ -30,14 +36,21 @@ cd packages/api
 cp .env.template .env   # completar DATABASE_URL, cambiar JWT_SECRET y COOKIE_SECRET
 ./node_modules/.bin/medusa db:migrate
 ./node_modules/.bin/medusa exec ./src/scripts/seed.ts      # datos de ejemplo de Mercur
-./node_modules/.bin/medusa exec ./src/scripts/poc-agro.ts  # escenario agro
+./node_modules/.bin/medusa exec ./src/scripts/seed-agro.ts # cooperativa y contratos de demostración
+./node_modules/.bin/medusa user -e admin@alitech.dev -p supersecret
 ./node_modules/.bin/medusa develop
+# en otras terminales
+cd apps/vendor && bun run dev   # http://localhost:7001/seller
+cd apps/admin && bun run dev    # http://localhost:7000/dashboard
 ```
+
+Accesos de demostración (solo local): vendedor `cooperativa@alitech.dev` / `supersecret`; operador `admin@alitech.dev` / `supersecret`.
 
 ## Pendiente
 
-- Pantallas del contrato en los paneles de vendedor y admin
-- Permisos: cada vendedor y comprador ve solo sus contratos (rutas `/vendor` y `/store`)
+- Lado del comprador: aceptar contratos desde la tienda (rutas `/store`); hoy el operador marca la aceptación
+- La lista de compradores que ve el vendedor muestra todas las empresas registradas; decidir si se limita
+- Textos de los paneles en `i18n` (hoy en español directo en las pantallas)
 - Cotizaciones y aprobaciones del B2B Starter
 - Pasarela de pagos colombiana (PSE) y cuenta de garantía para anticipos
 - Fijar una versión estable de Mercur (hoy usa `2.4.2-canary.10`)

@@ -1,10 +1,13 @@
-import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { transitionForwardContractWorkflow } from "../../../../../workflows/forward-contract"
-import type { TransitionInput } from "../../../../../modules/forward-contract/service"
+import type { AdminTransitionForwardContractType } from "../../validators"
 
-export async function POST(req: MedusaRequest<TransitionInput>, res: MedusaResponse) {
+export const POST = async (
+  req: AuthenticatedMedusaRequest<AdminTransitionForwardContractType>,
+  res: MedusaResponse<{ forward_contract: any }>
+) => {
   const { result } = await transitionForwardContractWorkflow(req.scope).run({
-    input: { id: req.params.id, ...req.body, actor: (req as any).auth_context?.actor_id },
+    input: { id: req.params.id, ...req.validatedBody, actor: req.auth_context.actor_id, actor_type: "admin" },
   })
   res.json({ forward_contract: result })
 }

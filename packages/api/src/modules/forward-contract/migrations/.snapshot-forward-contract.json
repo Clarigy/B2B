@@ -216,7 +216,7 @@
         },
         "advance_percentage": {
           "name": "advance_percentage",
-          "type": "integer",
+          "type": "real",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
@@ -228,7 +228,7 @@
           "default": "30",
           "comment": null,
           "enumItems": [],
-          "mappedType": "integer"
+          "mappedType": "float"
         },
         "status": {
           "name": "status",
@@ -273,7 +273,7 @@
         },
         "quality_adjustment_pct": {
           "name": "quality_adjustment_pct",
-          "type": "integer",
+          "type": "real",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
@@ -285,7 +285,7 @@
           "default": null,
           "comment": null,
           "enumItems": [],
-          "mappedType": "integer"
+          "mappedType": "float"
         },
         "final_amount": {
           "name": "final_amount",

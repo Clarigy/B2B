@@ -16,6 +16,20 @@ export const TRANSITIONS: Record<Status, Status[]> = {
   defaulted: [],
 }
 
+// Quién puede hacer cada transición. El operador (admin) puede todas;
+// el vendedor solo las que dependen de él.
+export type ContractActorType = "admin" | "vendor"
+export const ACTOR_TRANSITIONS: Record<ContractActorType, Partial<Record<Status, Status[]>>> = {
+  admin: TRANSITIONS,
+  vendor: {
+    proposed: ["cancelled"],
+    advance_paid: ["in_progress"],
+  },
+}
+
+export const allowedTransitions = (status: Status, actorType: ContractActorType): Status[] =>
+  ACTOR_TRANSITIONS[actorType][status] ?? []
+
 export type TransitionInput = {
   to: Status
   actor?: string
@@ -41,10 +55,10 @@ class ForwardContractModuleService extends MedusaService({
     return { final_amount, balance_due: final_amount - advance }
   }
 
-  async transition(id: string, input: TransitionInput) {
+  async transition(id: string, input: TransitionInput, actorType: ContractActorType = "admin") {
     const contract = await this.retrieveForwardContract(id)
     const from = contract.status as Status
-    if (!TRANSITIONS[from].includes(input.to)) {
+    if (!allowedTransitions(from, actorType).includes(input.to)) {
       throw new MedusaError(
         MedusaError.Types.NOT_ALLOWED,
         `Transición no permitida: ${from} -> ${input.to}`
@@ -80,6 +94,18 @@ class ForwardContractModuleService extends MedusaService({
       data,
     })
     return updated
+  }
+
+  // Nota de seguimiento sin cambio de estado (avance del cultivo, novedades).
+  async addNote(id: string, note: string, actor?: string) {
+    const contract = await this.retrieveForwardContract(id)
+    return await this.createContractEvents({
+      contract_id: id,
+      from_status: contract.status,
+      to_status: contract.status,
+      actor: actor ?? null,
+      note,
+    })
   }
 }
 
