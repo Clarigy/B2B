@@ -42,6 +42,9 @@ module.exports = withMercur({
       resolve: './src/modules/purchase-request',
     },
     {
+      resolve: './src/modules/quote',
+    },
+    {
       resolve: '@mercurjs/core/modules/admin-ui',
       options: {
         appDir: dashboardAppDir('admin'),

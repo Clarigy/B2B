@@ -186,5 +186,67 @@
       "submit": "Send proposal",
       "sent": "Proposal sent to the buyer"
     }
+  },
+  "quotes": {
+    "domain": "Quotes",
+    "detail": "Quote",
+    "vendorSubtitle": "Price requests from buyers. Adjust prices and quantities and send your offer.",
+    "adminSubtitle": "Quotes between buyers and sellers across the marketplace.",
+    "noRecordsVendor": "No quote requests yet.",
+    "noRecordsAdmin": "No quotes yet.",
+    "forBuyer": "Quote for {{buyer}}",
+    "between": "{{buyer}} and {{seller}}",
+    "columns": {
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "items": "Items",
+      "total": "Total",
+      "requested": "Requested",
+      "status": "Status"
+    },
+    "status": {
+      "pending_merchant": "To answer",
+      "pending_customer": "Sent to buyer",
+      "accepted": "Accepted",
+      "customer_rejected": "Rejected by buyer",
+      "merchant_rejected": "Rejected by seller"
+    },
+    "statusHint": {
+      "pending_merchant": "Review prices and quantities and send your offer to the buyer.",
+      "pending_customer": "Waiting for the buyer's answer.",
+      "accepted": "The buyer accepted: it is now an order in your Orders.",
+      "customer_rejected": "The buyer rejected the offer.",
+      "merchant_rejected": "You rejected this quote."
+    },
+    "items": {
+      "heading": "Items",
+      "editHint": "Change the unit price or quantity and save each line before sending.",
+      "product": "Product",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "subtotal": "Subtotal",
+      "total": "Offer total",
+      "save": "Save",
+      "saved": "Line updated"
+    },
+    "messages": {
+      "heading": "Conversation",
+      "empty": "No messages yet.",
+      "placeholder": "Write a message to the buyer…",
+      "send": "Send message",
+      "author": {
+        "customer": "Buyer",
+        "seller": "Seller",
+        "admin": "Operator"
+      }
+    },
+    "actions": {
+      "send": "Send offer",
+      "sendConfirm": "The buyer will receive these prices and can accept them. You won't be able to edit them anymore.",
+      "sendDone": "Offer sent to the buyer",
+      "reject": "Reject quote",
+      "rejectConfirm": "The buyer will see that you can't fulfil this request. This can't be undone.",
+      "rejectDone": "Quote rejected"
+    }
   }
 }

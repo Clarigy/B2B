@@ -877,5 +877,67 @@
       "submit": "Enviar propuesta",
       "sent": "Propuesta enviada al comprador"
     }
+  },
+  "quotes": {
+    "domain": "Cotizaciones",
+    "detail": "Cotización",
+    "vendorSubtitle": "Pedidos de precio de los compradores. Ajusta precios y cantidades y envía tu oferta.",
+    "adminSubtitle": "Cotizaciones entre compradores y vendedores en todo el marketplace.",
+    "noRecordsVendor": "Aún no te han pedido cotizaciones.",
+    "noRecordsAdmin": "Aún no hay cotizaciones.",
+    "forBuyer": "Cotización para {{buyer}}",
+    "between": "{{buyer}} y {{seller}}",
+    "columns": {
+      "buyer": "Comprador",
+      "seller": "Vendedor",
+      "items": "Artículos",
+      "total": "Total",
+      "requested": "Solicitada",
+      "status": "Estado"
+    },
+    "status": {
+      "pending_merchant": "Por responder",
+      "pending_customer": "Enviada al comprador",
+      "accepted": "Aceptada",
+      "customer_rejected": "Rechazada por el comprador",
+      "merchant_rejected": "Rechazada por el vendedor"
+    },
+    "statusHint": {
+      "pending_merchant": "Revisa los precios y cantidades y envía tu oferta al comprador.",
+      "pending_customer": "Esperando la respuesta del comprador.",
+      "accepted": "El comprador aceptó: ya es un pedido en tu panel de Pedidos.",
+      "customer_rejected": "El comprador rechazó la oferta.",
+      "merchant_rejected": "Rechazaste esta cotización."
+    },
+    "items": {
+      "heading": "Artículos",
+      "editHint": "Cambia el precio unitario o la cantidad y guarda cada línea antes de enviar.",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "unitPrice": "Precio unitario",
+      "subtotal": "Subtotal",
+      "total": "Total de la oferta",
+      "save": "Guardar",
+      "saved": "Línea actualizada"
+    },
+    "messages": {
+      "heading": "Conversación",
+      "empty": "Aún no hay mensajes.",
+      "placeholder": "Escribe un mensaje para el comprador…",
+      "send": "Enviar mensaje",
+      "author": {
+        "customer": "Comprador",
+        "seller": "Vendedor",
+        "admin": "Operador"
+      }
+    },
+    "actions": {
+      "send": "Enviar oferta",
+      "sendConfirm": "El comprador recibirá estos precios y podrá aceptarlos. Ya no podrás editarlos.",
+      "sendDone": "Oferta enviada al comprador",
+      "reject": "Rechazar cotización",
+      "rejectConfirm": "El comprador verá que no puedes atender este pedido. No se puede deshacer.",
+      "rejectDone": "Cotización rechazada"
+    }
   }
 }

@@ -21,6 +21,8 @@ Estado: **prueba de concepto**. Base: [Mercur](https://github.com/mercurjs/mercu
 | `packages/api/src/modules/purchase-request` | Tablero de necesidades: el comprador publica lo que necesita y los cultivadores envían propuestas | Propio |
 | `apps/vendor/src/routes/purchase-requests` | Tablero del cultivador: necesidades abiertas, enviar y retirar propuestas | Propio |
 | `apps/admin/src/routes/purchase-requests` | Supervisión del operador: todas las necesidades y propuestas | Propio |
+| `packages/api/src/modules/quote` | Cotizaciones adaptadas del Medusa B2B Starter a varios vendedores | Adaptado (MIT) |
+| `apps/vendor/src/routes/quotes`, `apps/admin/src/routes/quotes` | Cotizaciones: el vendedor ajusta precios, conversa y envía; el operador supervisa | Propio |
 | `packages/api/src/scripts/seed-demand.ts` | Acceso de los compradores y necesidades abiertas de demostración | Propio |
 | `packages/api/src/scripts/poc-agro.ts` | Escenario de prueba completo (café del Huila) | Propio |
 
@@ -33,6 +35,10 @@ Quién puede mover cada estado: el vendedor solo cancela mientras está propuest
 ## Tablero de necesidades
 
 El comprador publica una necesidad (`POST /store/purchase-requests`: producto, cantidad, calidad, ventana y lugar de entrega, precio objetivo). Los cultivadores la ven en su panel y envían propuestas (`POST /vendor/purchase-requests/:id/proposals`); cada uno ve solo las suyas, nunca los precios de la competencia. Cuando el comprador acepta una (`POST /store/purchase-requests/:id/proposals/:proposal_id/accept`) nace un contrato a futuro ya aceptado. Se permiten entregas parciales de varios cultivadores: la necesidad queda adjudicada cuando se cubre toda la cantidad, y las propuestas pendientes se rechazan.
+
+## Cotizaciones
+
+Basadas en el módulo `quote` del Medusa B2B Starter, adaptado a un marketplace. El comprador pide cotización de su carrito (`POST /store/quotes` con `cart_id`) y se crea una cotización por cada vendedor del carrito, cada una con un pedido borrador que solo tiene los artículos de ese vendedor. El vendedor ajusta precio y cantidad por línea (`POST /vendor/quotes/:id/items/:item_id`), conversa con el comprador y envía o rechaza la cotización. Si el comprador acepta (`POST /store/quotes/:id/accept`), el borrador pasa a pedido pendiente del vendedor, enlazado a sus ofertas, y aparece en su panel de Pedidos. Pendiente: cobro del pedido aceptado y compensación completa si un paso intermedio falla.
 
 ## Correr en local
 
@@ -59,7 +65,7 @@ Accesos de demostración (solo local): vendedor `cooperativa@alitech.dev` / `sup
 
 - Pantallas del comprador (tienda B2B): hoy publica necesidades y acepta propuestas por la API `/store`
 - La lista de compradores que ve el vendedor muestra todas las empresas registradas; decidir si se limita
-- Cotizaciones del B2B Starter adaptadas a varios vendedores; aprobaciones
+- Cobro de los pedidos que nacen de cotizaciones; aprobaciones de compra del B2B Starter
 - Pasarela de pagos colombiana (PSE) y cuenta de garantía para anticipos
 - Fijar una versión estable de Mercur (hoy usa `2.4.2-canary.10`)
 

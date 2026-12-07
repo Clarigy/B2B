@@ -2,6 +2,8 @@ import { defineMiddlewares } from "@medusajs/medusa"
 import { authenticate, validateAndTransformBody } from "@medusajs/framework"
 import { StoreCreatePurchaseRequest } from "./store/purchase-requests/validators"
 import { VendorCreateProposal } from "./vendor/purchase-requests/validators"
+import { QuoteMessageBody, StoreRequestQuote } from "./store/quotes/validators"
+import { VendorUpdateQuoteItem } from "./vendor/quotes/validators"
 import {
   AdminCreateForwardContract,
   AdminTransitionForwardContract,
@@ -14,6 +16,16 @@ import {
 
 export default defineMiddlewares({
   routes: [
+    // Cotizaciones: el comprador debe haber iniciado sesión.
+    {
+      matcher: "/store/quotes*",
+      method: "ALL",
+      middlewares: [authenticate("customer", ["session", "bearer"])],
+    },
+    { matcher: "/store/quotes", method: ["POST"], middlewares: [validateAndTransformBody(StoreRequestQuote)] },
+    { matcher: "/store/quotes/:id/messages", method: ["POST"], middlewares: [validateAndTransformBody(QuoteMessageBody)] },
+    { matcher: "/vendor/quotes/:id/messages", method: ["POST"], middlewares: [validateAndTransformBody(QuoteMessageBody)] },
+    { matcher: "/vendor/quotes/:id/items/:item_id", method: ["POST"], middlewares: [validateAndTransformBody(VendorUpdateQuoteItem)] },
     // Tablero de necesidades: el comprador debe haber iniciado sesión.
     {
       matcher: "/store/purchase-requests*",
