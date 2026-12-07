@@ -3,5 +3,111 @@
     "title": "Custom Fields",
     "description": "Manage your custom fields and configurations",
     "noFields": "No custom fields configured yet"
+  },
+  "forwardContracts": {
+    "domain": "Forward contracts",
+    "vendorSubtitle": "Harvests sold in advance, with an agreed price and delivery date.",
+    "adminSubtitle": "Every contract on the exchange, across all producers.",
+    "newContract": "New contract",
+    "detail": "Contract details",
+    "noRecordsVendor": "No contracts yet. Create the first one with New contract.",
+    "noRecordsAdmin": "No contracts yet.",
+    "forBuyer": "For {{buyer}}",
+    "sellerForBuyer": "{{seller}} for {{buyer}}",
+    "range": "{{from}} to {{to}}",
+    "columns": {
+      "product": "Product",
+      "producer": "Producer",
+      "buyer": "Buyer",
+      "quantity": "Quantity",
+      "total": "Agreed value",
+      "harvestUntil": "Harvest until",
+      "status": "Status"
+    },
+    "status": {
+      "proposed": "Proposed",
+      "accepted": "Accepted",
+      "advance_paid": "Advance paid",
+      "in_progress": "Harvesting",
+      "delivered": "Delivered",
+      "settled": "Settled",
+      "cancelled": "Cancelled",
+      "defaulted": "Defaulted"
+    },
+    "transitions": {
+      "proposed": "Back to proposed",
+      "accepted": "Mark as accepted",
+      "advance_paid": "Confirm advance",
+      "in_progress": "Start harvest",
+      "delivered": "Record delivery",
+      "settled": "Settle",
+      "cancelled": "Cancel contract",
+      "defaulted": "Declare default"
+    },
+    "sections": {
+      "terms": "Terms",
+      "amounts": "Amounts",
+      "history": "Follow-up"
+    },
+    "fields": {
+      "product": "Product",
+      "producer": "Producer",
+      "buyer": "Buyer",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "pricePerUnit": "Price per unit",
+      "pricePerUnitCop": "Price per unit (COP)",
+      "advancePct": "Advance (%)",
+      "minQuality": "Minimum quality",
+      "harvestWindow": "Harvest window",
+      "harvestFrom": "Harvest from",
+      "harvestTo": "Harvest until",
+      "deliveryLocation": "Delivery location",
+      "totalAmount": "Agreed value",
+      "advance": "Advance ({{pct}}%)",
+      "deliveredQuantity": "Delivered quantity",
+      "qualityAdjustment": "Quality adjustment",
+      "finalAmount": "Final value",
+      "balanceDue": "Balance due to producer"
+    },
+    "history": {
+      "placeholder": "E.g. good flowering in plot 3",
+      "addNote": "Add note",
+      "noteAdded": "Note added",
+      "noteError": "Could not add the note",
+      "note": "Note"
+    },
+    "actions": {
+      "updated": "Contract updated",
+      "updateError": "Could not update",
+      "irreversible": "This action cannot be undone.",
+      "confirm": "Confirm",
+      "back": "Go back"
+    },
+    "create": {
+      "heading": "New forward contract",
+      "description": "Offer a future harvest to a buyer. The contract stays proposed until the buyer accepts it.",
+      "chooseProduct": "Choose a product",
+      "chooseBuyer": "Choose a buyer",
+      "unitPlaceholder": "kg, 125 kg load, 60 kg sack",
+      "locationPlaceholder": "Warehouse, town",
+      "qualityPlaceholder": "E.g. Excelso, moisture <= 12%",
+      "agreedValue": "Agreed value {{value}}",
+      "advanceValue": "Advance {{value}}",
+      "submit": "Propose contract",
+      "cancel": "Cancel",
+      "created": "Contract proposed",
+      "error": "Could not create the contract",
+      "positive": "Must be greater than zero",
+      "required": "Required field",
+      "endAfterStart": "Must be after the start"
+    },
+    "delivery": {
+      "heading": "Record delivery",
+      "description": "Verified weight and quality adjustment. The balance is computed net of the advance.",
+      "quantity": "Delivered quantity ({{unit}})",
+      "quality": "Quality adjustment (%)",
+      "estimate": "Estimated final value {{value}}"
+    }
   }
 }

@@ -1,8 +1,12 @@
 import { StatusBadge } from "@medusajs/ui"
-import { STATUS, type ContractStatus } from "../../lib/forward-contracts"
+import { useTranslation } from "react-i18next"
+import { STATUS_COLOR, type ContractStatus } from "../../lib/forward-contracts"
 
-export const ContractStatusBadge = ({ status }: { status: ContractStatus }) => (
-  <StatusBadge color={STATUS[status].color} data-testid="forward-contract-status">
-    {STATUS[status].label}
-  </StatusBadge>
-)
+export const ContractStatusBadge = ({ status }: { status: ContractStatus }) => {
+  const { t } = useTranslation()
+  return (
+    <StatusBadge color={STATUS_COLOR[status]} data-testid="forward-contract-status">
+      {t(`forwardContracts.status.${status}`)}
+    </StatusBadge>
+  )
+}

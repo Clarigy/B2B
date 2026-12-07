@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { Button, Container, Heading, Text, toast, usePrompt } from "@medusajs/ui"
 import { TwoColumnPage, TwoColumnPageSkeleton } from "@mercurjs/dashboard-shared"
 import {
@@ -12,15 +13,21 @@ import {
   ContractHistorySection,
   ContractTermsSection,
 } from "../../../components/forward-contracts/contract-sections"
-import { buyerName, TRANSITION_LABEL, type ContractStatus } from "../../../lib/forward-contracts"
+import { buyerName, type ContractStatus } from "../../../lib/forward-contracts"
+
+const Breadcrumb = () => {
+  const { t } = useTranslation()
+  return <>{t("forwardContracts.detail")}</>
+}
 
 export const handle = {
-  breadcrumb: () => "Detalle del contrato",
+  breadcrumb: () => <Breadcrumb />,
 }
 
 const DESTRUCTIVE: ContractStatus[] = ["cancelled", "defaulted"]
 
 const ForwardContractDetailPage = () => {
+  const { t } = useTranslation()
   const { id = "" } = useParams()
   const { data, isLoading, isError, error } = useForwardContract(id)
   const transition = useTransitionForwardContract(id)
@@ -35,18 +42,18 @@ const ForwardContractDetailPage = () => {
   const run = async (to: ContractStatus) => {
     if (DESTRUCTIVE.includes(to)) {
       const ok = await prompt({
-        title: TRANSITION_LABEL[to],
-        description: "Esta acción no se puede deshacer.",
-        confirmText: "Confirmar",
-        cancelText: "Volver",
+        title: t(`forwardContracts.transitions.${to}`),
+        description: t("forwardContracts.actions.irreversible"),
+        confirmText: t("forwardContracts.actions.confirm"),
+        cancelText: t("forwardContracts.actions.back"),
       })
       if (!ok) return
     }
     try {
       await transition.mutateAsync({ to })
-      toast.success("Contrato actualizado")
+      toast.success(t("forwardContracts.actions.updated"))
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "No se pudo actualizar")
+      toast.error(e instanceof Error ? e.message : t("forwardContracts.actions.updateError"))
     }
   }
 
@@ -58,7 +65,7 @@ const ForwardContractDetailPage = () => {
             <div>
               <Heading>{contract.product?.title}</Heading>
               <Text size="small" className="text-ui-fg-subtle">
-                Para {buyerName(contract)}
+                {t("forwardContracts.forBuyer", { buyer: buyerName(contract) })}
               </Text>
             </div>
             <ContractStatusBadge status={contract.status} />
@@ -74,7 +81,7 @@ const ForwardContractDetailPage = () => {
                   isLoading={transition.isPending && transition.variables?.to === to}
                   data-testid={`forward-contract-transition-${to}`}
                 >
-                  {TRANSITION_LABEL[to]}
+                  {t(`forwardContracts.transitions.${to}`)}
                 </Button>
               ))}
             </div>

@@ -1,0 +1,804 @@
+{
+  "forwardContracts": {
+    "domain": "Contratos a futuro",
+    "vendorSubtitle": "Cosechas vendidas por adelantado, con precio y fecha de entrega pactados.",
+    "adminSubtitle": "Todos los contratos de la bolsa, de todos los productores.",
+    "newContract": "Nuevo contrato",
+    "detail": "Detalle del contrato",
+    "noRecordsVendor": "Aún no hay contratos. Crea el primero con Nuevo contrato.",
+    "noRecordsAdmin": "Aún no hay contratos.",
+    "forBuyer": "Para {{buyer}}",
+    "sellerForBuyer": "{{seller}} para {{buyer}}",
+    "range": "{{from}} a {{to}}",
+    "columns": {
+      "product": "Producto",
+      "producer": "Productor",
+      "buyer": "Comprador",
+      "quantity": "Cantidad",
+      "total": "Valor pactado",
+      "harvestUntil": "Cosecha hasta",
+      "status": "Estado"
+    },
+    "status": {
+      "proposed": "Propuesto",
+      "accepted": "Aceptado",
+      "advance_paid": "Anticipo pagado",
+      "in_progress": "En cosecha",
+      "delivered": "Entregado",
+      "settled": "Liquidado",
+      "cancelled": "Cancelado",
+      "defaulted": "Incumplido"
+    },
+    "transitions": {
+      "proposed": "Volver a propuesto",
+      "accepted": "Marcar como aceptado",
+      "advance_paid": "Confirmar anticipo",
+      "in_progress": "Iniciar cosecha",
+      "delivered": "Registrar entrega",
+      "settled": "Liquidar",
+      "cancelled": "Cancelar contrato",
+      "defaulted": "Declarar incumplimiento"
+    },
+    "sections": {
+      "terms": "Términos",
+      "amounts": "Montos",
+      "history": "Seguimiento"
+    },
+    "fields": {
+      "product": "Producto",
+      "producer": "Productor",
+      "buyer": "Comprador",
+      "quantity": "Cantidad",
+      "unit": "Unidad",
+      "pricePerUnit": "Precio por unidad",
+      "pricePerUnitCop": "Precio por unidad (COP)",
+      "advancePct": "Anticipo (%)",
+      "minQuality": "Calidad mínima",
+      "harvestWindow": "Ventana de cosecha",
+      "harvestFrom": "Cosecha desde",
+      "harvestTo": "Cosecha hasta",
+      "deliveryLocation": "Lugar de entrega",
+      "totalAmount": "Valor pactado",
+      "advance": "Anticipo ({{pct}}%)",
+      "deliveredQuantity": "Cantidad entregada",
+      "qualityAdjustment": "Ajuste por calidad",
+      "finalAmount": "Valor final",
+      "balanceDue": "Saldo a pagar al productor"
+    },
+    "history": {
+      "placeholder": "Ej.: floración buena en el lote 3",
+      "addNote": "Agregar nota",
+      "noteAdded": "Nota agregada",
+      "noteError": "No se pudo agregar la nota",
+      "note": "Nota"
+    },
+    "actions": {
+      "updated": "Contrato actualizado",
+      "updateError": "No se pudo actualizar",
+      "irreversible": "Esta acción no se puede deshacer.",
+      "confirm": "Confirmar",
+      "back": "Volver"
+    },
+    "create": {
+      "heading": "Nuevo contrato a futuro",
+      "description": "Ofrece una cosecha futura a un comprador. El contrato queda propuesto hasta que el comprador lo acepte.",
+      "chooseProduct": "Elige un producto",
+      "chooseBuyer": "Elige un comprador",
+      "unitPlaceholder": "kg, carga 125 kg, saco 60 kg",
+      "locationPlaceholder": "Bodega, municipio",
+      "qualityPlaceholder": "Ej.: Excelso, humedad <= 12%",
+      "agreedValue": "Valor pactado {{value}}",
+      "advanceValue": "Anticipo {{value}}",
+      "submit": "Proponer contrato",
+      "cancel": "Cancelar",
+      "created": "Contrato propuesto",
+      "error": "No se pudo crear el contrato",
+      "positive": "Debe ser mayor que cero",
+      "required": "Campo obligatorio",
+      "endAfterStart": "Debe ser posterior al inicio"
+    },
+    "delivery": {
+      "heading": "Registrar entrega",
+      "description": "Peso verificado y ajuste por calidad. El saldo se calcula descontando el anticipo.",
+      "quantity": "Cantidad entregada ({{unit}})",
+      "quality": "Ajuste por calidad (%)",
+      "estimate": "Valor final estimado {{value}}"
+    }
+  },
+  "actions": {
+    "showLess": "Mostrar menos"
+  },
+  "app": {
+    "topbar": {
+      "version": "v{{version}}",
+      "feedback": {
+        "label": "Comentarios",
+        "placeholder": "Escribe tus comentarios aquí...",
+        "submit": "Enviar",
+        "successToast": "Gracias por tus comentarios",
+        "errorToast": "No se pudieron enviar tus comentarios. Inténtalo de nuevo."
+      }
+    }
+  },
+  "products": {
+    "missingRequiredAttributesHint": "Completa la información obligatoria",
+    "variant": {
+      "attributes": {
+        "header": "Atributos de la variante",
+        "description": "Atributos que describen solo esta variante",
+        "editHint": "Actualiza el valor de este atributo en la variante.",
+        "addSuccessToast": "Atributos de la variante agregados correctamente.",
+        "updateSuccessToast": "Atributo de la variante actualizado correctamente.",
+        "deleteSuccessToast": "Atributo de la variante eliminado correctamente."
+      }
+    },
+    "requests": {
+      "domain": "Solicitudes",
+      "subtitle": "Revisa los productos nuevos, cambios y eliminaciones que piden las tiendas.",
+      "fields": {
+        "store": "Tienda",
+        "type": "Tipo",
+        "changes": "Cambios",
+        "submitted": "Enviado"
+      },
+      "types": {
+        "new_product": "Producto nuevo",
+        "update": "Actualización",
+        "delete": "Eliminación"
+      },
+      "changeCount_one": "{{count}} cambio",
+      "changeCount_other": "{{count}} cambios",
+      "empty": {
+        "heading": "Sin solicitudes",
+        "description": "No hay solicitudes de tiendas pendientes de revisión."
+      }
+    }
+  },
+  "inventory": {
+    "store": "Tienda",
+    "associatedOffers": "Ofertas asociadas",
+    "attributes": {
+      "tip": "Son valores por defecto para describir el artículo. No se gestionan en Configuración → Atributos de producto."
+    },
+    "item": {
+      "deleteTitle": "Eliminar artículo de inventario",
+      "deleteDescription": "Vas a eliminar un artículo de inventario. Esto puede afectar los registros de inventario de la tienda. Antes de continuar, confirma el cambio con el vendedor para evitar inconsistencias."
+    },
+    "level": {
+      "deleteTitle": "Eliminar nivel de inventario",
+      "deleteDescription": "Vas a eliminar el nivel de inventario de {{location}}. Se borrarán las existencias y reservas de esta ubicación y no se puede deshacer. Antes de continuar, confirma el cambio con el vendedor para evitar inconsistencias."
+    },
+    "reservation": {
+      "itemId": "ID del artículo",
+      "goToInventoryItem": "Ir al artículo de inventario",
+      "reserved": "Reservado",
+      "storeLocationWarningLabel": "Advertencia",
+      "storeLocationWarning": "Estás modificando una reserva en una ubicación de una tienda. Confírmalo con el vendedor para evitar inconsistencias.",
+      "itemPlaceholder": "Selecciona un artículo",
+      "locationPlaceholder": "Selecciona una ubicación",
+      "deleteTitle": "Eliminar reserva",
+      "deleteDescription": "Vas a eliminar una reserva. Esto puede afectar los registros de inventario de la tienda. Antes de continuar, confirma el cambio con el vendedor para evitar inconsistencias.",
+      "deleteBlockedDescription": "Esta reserva no se puede eliminar porque está ligada a un pedido sin despachar.",
+      "gotIt": "Entendido",
+      "errors": {
+        "pleaseEnterQuantity": "Ingresa la cantidad",
+        "selectLocation": "Selecciona una ubicación",
+        "enterQuantity": "Ingresa una cantidad"
+      }
+    },
+    "toast": {
+      "deleteItem": "El artículo de inventario se eliminó correctamente."
+    },
+    "stock": {
+      "foreignStoreTooltip": "No puedes activar existencias de este artículo en esta ubicación porque pertenece a otra tienda.",
+      "confirmTitle": "Editar niveles de existencias",
+      "confirmDescription": "Vas a editar existencias en ubicaciones de tiendas. Antes de cambiarlas, confírmalo con los vendedores para evitar inconsistencias o malentendidos.",
+      "editQuantityWarning": "Estás editando la cantidad de una ubicación de tienda. Antes de cambiarla, confírmalo con el vendedor para evitar inconsistencias o malentendidos."
+    },
+    "list": {
+      "noRecordsTitle": "Aún no hay artículos de inventario",
+      "noRecordsMessage": "Aquí aparecen los artículos de inventario de tus tiendas."
+    },
+    "locations": {
+      "noRecordsTitle": "Aún no hay ubicaciones",
+      "noRecordsMessage": "Agrega una ubicación para empezar a gestionar existencias"
+    },
+    "reservations": {
+      "noRecordsTitle": "Aún no hay reservas",
+      "noRecordsMessage": "No hay reservas para mostrar"
+    }
+  },
+  "orders": {
+    "requiresAction": {
+      "actionUnavailable": "No disponible hasta que se acepte este pedido"
+    },
+    "edits": {
+      "offerNoPriceTooltip": "Esta oferta no tiene precio en {{currency}}",
+      "offerOutOfStockTooltip": "Esta oferta está agotada"
+    }
+  },
+  "payouts": {
+    "status": {
+      "on_hold": "En espera",
+      "aborted": "Anulado"
+    },
+    "fields": {
+      "order": "Pedido",
+      "payoutAccount": "Cuenta de pagos"
+    },
+    "actions": {
+      "retry": "Reintentar pago"
+    },
+    "retry": {
+      "title": "Reintentar pago",
+      "description": "El pago se evalúa de nuevo y se envía al proveedor de pagos cuando el pedido esté listo.",
+      "successToast": "Pago reintentado.",
+      "disabledTooltip": "Solo se pueden reintentar pagos pendientes, fallidos o en espera."
+    },
+    "reversals": {
+      "header": "Reversiones",
+      "refund": "Reembolso",
+      "noRecordsTitle": "Sin reversiones",
+      "noRecordsMessage": "Los reembolsos de este pedido no le han descontado nada a la tienda."
+    },
+    "references": {
+      "header": "Referencias",
+      "empty": "Este pago no tiene registros vinculados."
+    },
+    "statusReasons": {
+      "account_not_ready": "La cuenta de pagos de la tienda aún no puede recibir pagos.",
+      "account_payouts_disabled": "Los pagos están deshabilitados en la cuenta de pagos de la tienda.",
+      "order_not_ready": "El pedido aún no se ha despachado.",
+      "order_aborted": "El pedido fue cancelado.",
+      "payment_not_ready": "El pago del pedido aún no se ha capturado.",
+      "payment_failed": "El pago del pedido falló.",
+      "payment_canceled": "El pago del pedido fue cancelado.",
+      "payment_refunded": "El pago del pedido se reembolsó por completo.",
+      "payout_not_ready": "El pago de este pedido aún no se ha enviado.",
+      "refund_aborted": "El reembolso fue cancelado.",
+      "refund_absorbed": "El reembolso se descontó antes de enviar el pago.",
+      "invalid_amount": "El monto a pagar no es válido.",
+      "provider_error": "El proveedor de pagos devolvió un error.",
+      "other": "Este pago requiere atención."
+    }
+  },
+  "payoutAccounts": {
+    "domain": "Cuentas de pagos",
+    "subtitle": "La cuenta de pagos de cada tienda, sincronizada con su proveedor de pagos.",
+    "noStore": "Esta cuenta no está vinculada a una tienda.",
+    "enabled": "Habilitada",
+    "disabled": "Deshabilitada",
+    "list": {
+      "noRecordsMessage": "Las cuentas de pagos aparecen cuando una tienda empieza su registro con un proveedor de pagos."
+    },
+    "fields": {
+      "store": "Tienda",
+      "kycStatus": "Estado de verificación (KYC)",
+      "payoutsEnabled": "Pagos",
+      "chargesEnabled": "Cobros",
+      "detailsSubmitted": "Datos enviados",
+      "lastSyncedAt": "Última sincronización"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "active": "Activa",
+      "restricted": "Restringida",
+      "rejected": "Rechazada"
+    },
+    "kycStatus": {
+      "pending_submission": "Pendiente de envío",
+      "pending_approval": "Pendiente de aprobación",
+      "approved": "Aprobada",
+      "refused": "Rechazada"
+    },
+    "actions": {
+      "sync": "Sincronizar con el proveedor",
+      "refreshLink": "Renovar enlace de registro",
+      "openLink": "Abrir enlace de registro"
+    },
+    "sync": {
+      "successToast": "Cuenta sincronizada con el proveedor de pagos."
+    },
+    "refreshLink": {
+      "successToast": "Se creó un nuevo enlace de registro."
+    },
+    "capabilities": {
+      "header": "Capacidades",
+      "kycUnknown": "Sin reportar"
+    },
+    "storeSection": {
+      "header": "Cuenta de pagos",
+      "empty": "Esta tienda aún no tiene cuenta de pagos."
+    },
+    "disabledReason": {
+      "pastDue": "Los pagos están pausados: el proveedor espera información vencida de esta tienda.",
+      "pendingVerification": "Los pagos están pausados mientras el proveedor verifica la información de esta tienda.",
+      "requirements": "Los pagos están pausados hasta que esta tienda termine su registro con el proveedor de pagos.",
+      "rejected": "El proveedor de pagos rechazó esta cuenta. No es posible pagarle a esta tienda.",
+      "underReview": "El proveedor de pagos está revisando esta cuenta. Los pagos están pausados hasta que termine la revisión.",
+      "other": "El proveedor de pagos deshabilitó los pagos de esta cuenta."
+    }
+  },
+  "promotions": {
+    "list": {
+      "noRecords": {
+        "title": "Aún no hay promociones",
+        "message": "Crea promociones para ofrecer descuentos"
+      }
+    },
+    "fields": {
+      "typeLabels": {
+        "percentageItems": "Porcentaje de descuento en artículos",
+        "percentageShipping": "Porcentaje de descuento en envío",
+        "percentageOrder": "Porcentaje de descuento en el pedido",
+        "amountItems": "Descuento fijo en artículos",
+        "amountShipping": "Descuento fijo en envío",
+        "amountOrder": "Descuento fijo en el pedido"
+      },
+      "promotion_value": "Valor de la promoción",
+      "owner": "Propietario",
+      "platformOwner": "Marketplace",
+      "coverage": "Cobertura",
+      "usageLimit": "Límite de uso",
+      "unlimited": "Ilimitado"
+    },
+    "toasts": {
+      "promotionUpdateSuccess": "La promoción se actualizó correctamente.",
+      "promotionDeleteSuccess": "La promoción se eliminó correctamente."
+    },
+    "campaignSection": {
+      "warnings": {
+        "promotionMustBeActive": "Esta promoción hace parte de una campaña pero no está activa, así que no se aplicará al pagar.",
+        "promotionExpires": "Esta campaña tiene fecha de fin. La promoción dejará de aplicar cuando termine la campaña."
+      }
+    },
+    "form": {
+      "limit": {
+        "title": "Límite de uso",
+        "description": "Número máximo de veces que se puede usar esta promoción en todos los pedidos. Déjalo vacío para uso ilimitado."
+      },
+      "storeOffers": {
+        "title": "¿A qué ofertas de tienda aplica la promoción?",
+        "description": "Elige la tienda a cuyas ofertas aplica esta promoción.",
+        "label": "Tienda",
+        "placeholder": "Seleccionar",
+        "required": "Selecciona una tienda"
+      },
+      "costBearer": {
+        "label": "¿Quién asume el costo de la promoción?",
+        "description": "Selecciona quién cubre el descuento que aplica esta promoción.",
+        "tip": "Los cambios en una promoción creada no afectan pedidos que ya están en curso.",
+        "store": {
+          "title": "Tienda",
+          "description": "El descuento se descuenta de las ganancias de la tienda"
+        },
+        "marketplace": {
+          "title": "Marketplace",
+          "description": "El descuento se descuenta de la comisión"
+        },
+        "shared": {
+          "title": "Compartido",
+          "description": "El costo se reparte entre el marketplace y la tienda"
+        },
+        "sharedPercentage": {
+          "title": "Parte del marketplace",
+          "description": "Porcentaje del descuento que cubre el marketplace. La tienda cubre el resto."
+        }
+      },
+      "value": {
+        "description": "Monto a descontar, por ejemplo 100"
+      }
+    },
+    "conditions": {
+      "list": {
+        "noRecordsTitle": "Aún no hay condiciones"
+      }
+    }
+  },
+  "campaigns": {
+    "configuration": {
+      "expiryWarningLabel": "Advertencia",
+      "expiryWarning": "La promoción vencerá cuando venza la campaña."
+    },
+    "validation": {
+      "nameRequired": "Ingresa un nombre",
+      "identifierRequired": "Ingresa un identificador",
+      "currencyRequired": "Selecciona una moneda"
+    },
+    "fields": {
+      "identifierTooltip": "El identificador es el código de campaña que usa tu negocio para integraciones, reportes y para reconocerla fácilmente; no es el ID técnico de la base de datos.",
+      "type": "Tipo",
+      "owner": "Propietario",
+      "platformOwner": "Marketplace",
+      "budget_used": "Presupuesto usado"
+    },
+    "budget": {
+      "title": "Presupuesto",
+      "create": {
+        "noLimitHint": "Si no defines límites, el presupuesto de la campaña no tendrá límite."
+      },
+      "fields": {
+        "noLimit": "Sin límite"
+      }
+    },
+    "promotions": {
+      "toast": {
+        "removed_one": "La promoción se quitó de la campaña.",
+        "removed_other": "Las promociones se quitaron de la campaña."
+      },
+      "add": {
+        "tipLabel": "Consejo:",
+        "tip": "Solo puedes agregar promociones que no estén asignadas a otra campaña."
+      },
+      "list": {
+        "noRecordsTitle": "Aún no hay promociones"
+      }
+    }
+  },
+  "priceLists": {
+    "list": {
+      "noRecords": {
+        "title": "Aún no hay listas de precios",
+        "message": "Crea listas de precios para ventas y precios especiales"
+      },
+      "noResults": {
+        "title": "Sin resultados",
+        "message": "Prueba cambiando los filtros o la búsqueda"
+      }
+    },
+    "create": {
+      "validation": {
+        "title": "Ingresa un título",
+        "description": "Ingresa una descripción"
+      }
+    },
+    "customerAvailability": {
+      "header": "Disponibilidad para clientes",
+      "add": "Agregar grupos de clientes",
+      "list": {
+        "noRecordsTitle": "Sin grupos de clientes",
+        "noRecordsMessage": "Agrega grupos de clientes para limitar a quién aplica esta lista de precios."
+      },
+      "edit": {
+        "header": "Disponibilidad para clientes",
+        "description": "Elige a qué grupos de clientes aplica la lista de precios.",
+        "successToast": "La disponibilidad para clientes se actualizó correctamente."
+      }
+    },
+    "fields": {
+      "offerVariant": "Oferta/Variante",
+      "owner": {
+        "label": "Propietario",
+        "marketplace": "Marketplace"
+      },
+      "status": {
+        "descriptions": {
+          "draft": "Los clientes no podrán ver la lista de precios",
+          "active": "Los clientes podrán ver la lista de precios"
+        }
+      }
+    }
+  },
+  "users": {
+    "inviteRolesTooltip": "Si no seleccionas un rol, el usuario se invitará como superusuario."
+  },
+  "roles": {
+    "domain": "Roles"
+  },
+  "marketplace": {
+    "defaultLeadtime": "Tiempo de preparación por defecto",
+    "defaultLeadtimeHint": "Días hábiles que necesita una tienda antes de despachar un pedido. Se usa cuando ni la oferta ni la tienda definen el suyo.",
+    "leadtimeDays_one": "{{count}} día hábil",
+    "leadtimeDays_other": "{{count}} días hábiles",
+    "leadtimeInvalid": "Ingresa un número entero de días"
+  },
+  "store": {
+    "scheduledClosure": {
+      "validation": {
+        "closedFromRequired": "La fecha de cierre es obligatoria",
+        "closedFromInPast": "La fecha de cierre no puede estar en el pasado"
+      }
+    }
+  },
+  "regions": {
+    "sellers": {
+      "header": "Tiendas",
+      "add": "Agregar tiendas",
+      "hint": "Las tiendas asignadas a esta región pueden verla y poner precios a ofertas y envíos en su moneda.",
+      "empty": "No hay tiendas asignadas a esta región.",
+      "noSellersToAdd": "No hay tiendas para agregar.",
+      "alreadyAssigned": "Esta tienda ya está asignada a la región.",
+      "removeWarning_one": "Vas a quitar {{count}} tienda de esta región. Ya no podrá poner precios a ofertas ni envíos en ella.",
+      "removeWarning_other": "Vas a quitar {{count}} tiendas de esta región. Ya no podrán poner precios a ofertas ni envíos en ella.",
+      "toast": {
+        "added": "Tiendas agregadas a la región correctamente",
+        "removed": "Tiendas quitadas de la región correctamente"
+      }
+    }
+  },
+  "reservations": {
+    "fields": {
+      "date": "Fecha",
+      "product": "Producto",
+      "store": "Tienda"
+    },
+    "list": {
+      "noRecordsTitle": "Aún no hay reservas",
+      "noRecordsMessage": "Crea reservas para gestionar la cantidad reservada de los artículos de inventario"
+    },
+    "delete": {
+      "title": "Eliminar reserva",
+      "description": "Vas a eliminar una reserva. Esto puede afectar los registros de inventario de la tienda. Antes de continuar, confirma el cambio con el vendedor para evitar inconsistencias.",
+      "lockedTitle": "Eliminar reserva",
+      "lockedDescription": "Esta reserva no se puede eliminar porque está ligada a un pedido sin despachar."
+    },
+    "edit": {
+      "lockedTitle": "Editar reserva",
+      "lockedDescription": "Esta reserva no se puede editar porque está ligada a un pedido sin despachar."
+    }
+  },
+  "attributes": {
+    "create": {
+      "typeDescription": "Elige cómo se ingresan y validan los valores de este atributo."
+    },
+    "fields": {
+      "isInternal": "Atributo interno",
+      "isInternalHint": "Si está marcado, solo los administradores pueden verlo y definirlo. Los vendedores y la tienda nunca lo ven.",
+      "visibility": {
+        "label": "Visibilidad",
+        "internal": "Interno",
+        "public": "Público"
+      },
+      "typePlaceholder": "Selecciona un tipo",
+      "pattern": "Patrón de validación",
+      "patternHint": "Una expresión regular que debe cumplir todo el valor, por ejemplo ^\\d{4}-Q[1-4]$ para 2026-Q4.",
+      "patternMessage": "Mensaje de validación",
+      "patternMessageHint": "Se muestra cuando un valor no cumple el patrón.",
+      "invalidPattern": "No es una expresión regular válida.",
+      "scope": "Nivel",
+      "scopeHint": "Los atributos de producto describen todo el producto. Los de variante guardan un valor por cada variante."
+    },
+    "type": {
+      "date": "Fecha"
+    },
+    "scope": {
+      "product": "Producto",
+      "variant": "Variante"
+    },
+    "scopeDescription": {
+      "product": "Un valor para todo el producto. Los ejes de variante siempre van aquí.",
+      "variant": "Un valor distinto en cada variante, como la capacidad de batería o el acabado."
+    }
+  },
+  "reviews": {
+    "domain": "Reseñas",
+    "subtitle": "Gestiona las reseñas de clientes sobre tus tiendas.",
+    "fields": {
+      "id": "ID de la reseña",
+      "rating": "Calificación",
+      "content": "Contenido",
+      "store": "Tienda",
+      "customer": "Cliente",
+      "date": "Fecha",
+      "status": "Estado",
+      "response": "Respuesta"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "published": "Publicada",
+      "rejected": "Rechazada"
+    },
+    "filters": {
+      "stars_one": "{{count}} estrella",
+      "stars_other": "{{count}} estrellas"
+    },
+    "list": {
+      "noRecordsTitle": "Aún no hay reseñas",
+      "noRecordsMessage": "Cuando los clientes envíen reseñas, aparecerán aquí"
+    },
+    "detail": {
+      "customer": "Cliente",
+      "order": "Pedido",
+      "store": "Tienda"
+    },
+    "edit": {
+      "header": "Editar reseña",
+      "description": "Edita el estado y la calificación de la reseña.",
+      "successToast": "La reseña se actualizó correctamente."
+    },
+    "respond": {
+      "action": "Responder",
+      "header": "Responder reseña",
+      "description": "Agrega una respuesta a esta reseña.",
+      "label": "Respuesta",
+      "successToast": "La respuesta se envió correctamente.",
+      "alreadyResponded": "Esta reseña ya tiene una respuesta.",
+      "validation": "Escribe una respuesta"
+    },
+    "delete": {
+      "confirmTitle": "Eliminar reseña",
+      "confirmDescription": "Vas a eliminar la reseña. Esta acción no se puede deshacer.",
+      "successToast": "La reseña se eliminó correctamente."
+    }
+  },
+  "offerConditions": {
+    "domain": "Condiciones de oferta",
+    "subtitle": "Gestiona las condiciones bajo las que las tiendas pueden publicar ofertas.",
+    "create": {
+      "header": "Crear condición de oferta",
+      "subtitle": "Define las condiciones bajo las que las tiendas pueden publicar sus ofertas.",
+      "successToast": "La condición de oferta {{label}} se creó correctamente."
+    },
+    "edit": {
+      "header": "Editar condición de oferta",
+      "subtitle": "Edita los datos de la condición de oferta.",
+      "successToast": "La condición de oferta {{label}} se actualizó correctamente."
+    },
+    "delete": {
+      "confirmation": "Vas a eliminar la condición de oferta \"{{label}}\". Esta acción no se puede deshacer.",
+      "successToast": "La condición de oferta se eliminó correctamente."
+    },
+    "fields": {
+      "label": {
+        "label": "Etiqueta",
+        "placeholder": "Reacondicionado"
+      },
+      "code": {
+        "label": "Código",
+        "placeholder": "reacondicionado",
+        "tooltip": "El código debe ser un identificador único de la condición de oferta."
+      },
+      "rank": {
+        "label": "Orden",
+        "tooltip": "Las condiciones con menor orden aparecen primero."
+      },
+      "isActive": {
+        "label": "Habilitada",
+        "hint": "Si está deshabilitada, las tiendas no pueden publicar ofertas nuevas bajo esta condición."
+      }
+    }
+  },
+  "login": {
+    "submit": "Iniciar sesión",
+    "invalidCredentials": "Correo o contraseña incorrectos. Inténtalo de nuevo.",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "validation": {
+      "emailRequired": "Ingresa un correo",
+      "emailInvalid": "Ingresa un correo válido",
+      "passwordRequired": "Ingresa una contraseña"
+    }
+  },
+  "fields": {
+    "offer": "Oferta",
+    "variantTitle": "Título de la variante"
+  },
+  "views": {
+    "toasts": {
+      "created": "Vista creada",
+      "createFailed": "No se pudo crear la vista",
+      "updateActiveFailed": "No se pudo actualizar la vista activa",
+      "updated": "Vista actualizada",
+      "updateFailed": "No se pudo actualizar la vista",
+      "deleted": "Vista eliminada correctamente",
+      "deleteFailed": "No se pudo eliminar la vista"
+    }
+  },
+  "stores": {
+    "fields": {
+      "defaultLeadtime": "Tiempo de preparación por defecto",
+      "defaultLeadtimeHint": "Días hábiles que necesita esta tienda antes de despachar. Déjalo vacío para usar el valor del marketplace.",
+      "marketplaceDefault": "Valor por defecto del marketplace"
+    },
+    "create": {
+      "regions": "Regiones",
+      "regionsHint": "La región por defecto de la tienda siempre se asigna. Cada región asignada habilita su moneda para los precios."
+    },
+    "bulkEdit": {
+      "errorToast": "Falló la actualización masiva: {{message}}"
+    },
+    "regions": {
+      "header": "Regiones",
+      "add": "Agregar regiones",
+      "empty": {
+        "title": "Sin regiones asignadas",
+        "message": "Asigna regiones para que el vendedor pueda poner precios a ofertas y envíos en ellas."
+      },
+      "noRegionsToAdd": "No hay regiones para agregar.",
+      "alreadyAssigned": "Esta región ya está asignada al vendedor.",
+      "removeWarning": "Vas a quitar la región {{name}} de este vendedor. Ya no podrá poner precios a ofertas ni envíos en ella.",
+      "toast": {
+        "added": "Regiones agregadas correctamente",
+        "removed": "Región quitada correctamente"
+      },
+      "hint": "Las regiones asignadas definen en qué monedas puede poner precios esta tienda. La región por defecto se asigna al crearla.",
+      "lastRegion": "Una tienda debe tener al menos una región asignada."
+    }
+  },
+  "commissions": {
+    "rulesTable": {
+      "name": "Nombre de la regla",
+      "attribute": "Atributo",
+      "fee": "Tarifa"
+    }
+  },
+  "offers": {
+    "fields": {
+      "leadtime": "Tiempo de preparación",
+      "storeDefault": "Valor por defecto de la tienda"
+    },
+    "regionPrices": "Precios por región"
+  },
+  "permissions": {
+    "noAccess": "No tienes permiso para ver esto.",
+    "accessDenied": {
+      "title": "Acceso denegado",
+      "description": "No tienes permiso para acceder a esta página.",
+      "requiredPermission": "Permiso requerido: {{permission}}",
+      "action": "No tienes permiso para realizar esta acción."
+    },
+    "requiredPermissions": {
+      "title": "Permisos requeridos",
+      "none": "Esta vista no declara permisos.",
+      "anyOf": "Cualquiera de",
+      "allOf": "Todos",
+      "source": "Origen: {{source}}"
+    },
+    "resources": {
+      "customer": "Cliente",
+      "customer_group": "Grupo de clientes",
+      "order": "Pedido",
+      "product": "Producto",
+      "product_category": "Categoría de producto",
+      "product_collection": "Colección de productos",
+      "product_tag": "Etiqueta de producto",
+      "product_type": "Tipo de producto",
+      "inventory": "Inventario",
+      "reservation": "Reserva",
+      "promotion": "Promoción",
+      "campaign": "Campaña",
+      "price_list": "Lista de precios",
+      "region": "Región",
+      "store": "Tienda",
+      "user": "Usuario",
+      "rbac_role": "Rol",
+      "rbac_policy": "Política",
+      "sales_channel": "Canal de venta",
+      "stock_location": "Ubicación de inventario",
+      "shipping_profile": "Perfil de envío",
+      "shipping_option": "Opción de envío",
+      "tax_region": "Región fiscal",
+      "api_key": "Clave de API",
+      "return_reason": "Motivo de devolución",
+      "refund_reason": "Motivo de reembolso",
+      "workflow": "Flujo de trabajo",
+      "translation": "Traducción"
+    },
+    "actions": {
+      "read": "Ver",
+      "create": "Crear",
+      "update": "Editar",
+      "delete": "Eliminar"
+    }
+  },
+  "richTextEditor": {
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "strike": "Tachado",
+    "paragraph": "Párrafo",
+    "heading2": "Título",
+    "heading3": "Subtítulo",
+    "bulletList": "Lista con viñetas",
+    "orderedList": "Lista numerada",
+    "blockquote": "Cita",
+    "link": "Enlace",
+    "linkPlaceholder": "https://ejemplo.com",
+    "removeLink": "Quitar enlace",
+    "image": "Insertar imagen",
+    "uploadingImage": "Subiendo imagen...",
+    "imageUploadFailed": "No se pudo subir la imagen",
+    "undo": "Deshacer",
+    "redo": "Rehacer"
+  }
+}

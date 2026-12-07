@@ -46,45 +46,36 @@ export type ForwardContract = {
 
 type BadgeColor = "green" | "red" | "blue" | "orange" | "grey" | "purple"
 
-export const STATUS: Record<ContractStatus, { label: string; color: BadgeColor }> = {
-  proposed: { label: "Propuesto", color: "grey" },
-  accepted: { label: "Aceptado", color: "blue" },
-  advance_paid: { label: "Anticipo pagado", color: "purple" },
-  in_progress: { label: "En cosecha", color: "orange" },
-  delivered: { label: "Entregado", color: "blue" },
-  settled: { label: "Liquidado", color: "green" },
-  cancelled: { label: "Cancelado", color: "red" },
-  defaulted: { label: "Incumplido", color: "red" },
+export const STATUS_COLOR: Record<ContractStatus, BadgeColor> = {
+  proposed: "grey",
+  accepted: "blue",
+  advance_paid: "purple",
+  in_progress: "orange",
+  delivered: "blue",
+  settled: "green",
+  cancelled: "red",
+  defaulted: "red",
 }
 
-export const TRANSITION_LABEL: Record<ContractStatus, string> = {
-  proposed: "Volver a propuesto",
-  accepted: "Marcar como aceptado",
-  advance_paid: "Confirmar anticipo",
-  in_progress: "Iniciar cosecha",
-  delivered: "Registrar entrega",
-  settled: "Liquidar",
-  cancelled: "Cancelar contrato",
-  defaulted: "Declarar incumplimiento",
-}
+const toLocale = (lng: string) => (lng.startsWith("es") ? "es-CO" : "en-US")
 
-export const formatMoney = (amount: number | null | undefined, currency = "cop") =>
+export const formatMoney = (amount: number | null | undefined, lng: string, currency = "cop") =>
   amount == null
     ? "-"
-    : new Intl.NumberFormat("es-CO", {
+    : new Intl.NumberFormat(toLocale(lng), {
         style: "currency",
         currency: currency.toUpperCase(),
         maximumFractionDigits: 0,
       }).format(Number(amount))
 
-export const formatNumber = (n: number | null | undefined) =>
-  n == null ? "-" : new Intl.NumberFormat("es-CO").format(Number(n))
+export const formatNumber = (n: number | null | undefined, lng: string) =>
+  n == null ? "-" : new Intl.NumberFormat(toLocale(lng)).format(Number(n))
 
-export const formatDate = (d: string | null | undefined) =>
-  d ? new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)) : "-"
+export const formatDate = (d: string | null | undefined, lng: string) =>
+  d ? new Intl.DateTimeFormat(toLocale(lng), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)) : "-"
 
-export const formatDateTime = (d: string) =>
-  new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeStyle: "short" }).format(new Date(d))
+export const formatDateTime = (d: string, lng: string) =>
+  new Intl.DateTimeFormat(toLocale(lng), { dateStyle: "medium", timeStyle: "short" }).format(new Date(d))
 
 export const buyerName = (c: ForwardContract) =>
   c.customer?.employee?.company?.name ?? c.customer?.email ?? "-"

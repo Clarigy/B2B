@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useParams } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { Button, Container, Heading, Input, Label, Text, toast, usePrompt } from "@medusajs/ui"
 import { TwoColumnPage, TwoColumnPageSkeleton } from "@mercurjs/dashboard-shared"
 import {
@@ -17,13 +18,17 @@ import {
 import {
   buyerName,
   formatMoney,
-  TRANSITION_LABEL,
   type ContractStatus,
   type ForwardContract,
 } from "../../../lib/forward-contracts"
 
+const Breadcrumb = () => {
+  const { t } = useTranslation()
+  return <>{t("forwardContracts.detail")}</>
+}
+
 export const handle = {
-  breadcrumb: () => "Detalle del contrato",
+  breadcrumb: () => <Breadcrumb />,
 }
 
 const DESTRUCTIVE: ContractStatus[] = ["cancelled", "defaulted"]
@@ -35,6 +40,7 @@ type DeliveryProps = {
 }
 
 const DeliverySection = ({ contract, onSubmit, isLoading }: DeliveryProps) => {
+  const { t, i18n } = useTranslation()
   const [qty, setQty] = useState(String(contract.quantity))
   const [pct, setPct] = useState("0")
   const preview = Math.round(Number(qty) * Number(contract.price_per_unit) * (1 + Number(pct) / 100))
@@ -42,24 +48,26 @@ const DeliverySection = ({ contract, onSubmit, isLoading }: DeliveryProps) => {
   return (
     <Container className="divide-y p-0" data-testid="forward-contract-delivery">
       <div className="px-6 py-4">
-        <Heading level="h2">Registrar entrega</Heading>
+        <Heading level="h2">{t("forwardContracts.delivery.heading")}</Heading>
         <Text size="small" className="text-ui-fg-subtle">
-          Peso verificado y ajuste por calidad. El saldo se calcula descontando el anticipo.
+          {t("forwardContracts.delivery.description")}
         </Text>
       </div>
       <div className="grid grid-cols-1 gap-4 px-6 py-4 md:grid-cols-2">
         <div className="flex flex-col gap-y-2">
-          <Label size="small">Cantidad entregada ({contract.unit})</Label>
+          <Label size="small">{t("forwardContracts.delivery.quantity", { unit: contract.unit })}</Label>
           <Input type="number" value={qty} onChange={(e) => setQty(e.target.value)} data-testid="delivery-quantity" />
         </div>
         <div className="flex flex-col gap-y-2">
-          <Label size="small">Ajuste por calidad (%)</Label>
+          <Label size="small">{t("forwardContracts.delivery.quality")}</Label>
           <Input type="number" value={pct} onChange={(e) => setPct(e.target.value)} data-testid="delivery-quality" />
         </div>
       </div>
       <div className="flex items-center justify-between px-6 py-4">
         <Text size="small" className="text-ui-fg-subtle">
-          Valor final estimado {formatMoney(Number.isFinite(preview) ? preview : 0, contract.currency_code)}
+          {t("forwardContracts.delivery.estimate", {
+            value: formatMoney(Number.isFinite(preview) ? preview : 0, i18n.language, contract.currency_code),
+          })}
         </Text>
         <Button
           size="small"
@@ -69,7 +77,7 @@ const DeliverySection = ({ contract, onSubmit, isLoading }: DeliveryProps) => {
           }
           data-testid="forward-contract-transition-delivered"
         >
-          {TRANSITION_LABEL.delivered}
+          {t("forwardContracts.transitions.delivered")}
         </Button>
       </div>
     </Container>
@@ -77,6 +85,7 @@ const DeliverySection = ({ contract, onSubmit, isLoading }: DeliveryProps) => {
 }
 
 const AdminForwardContractDetailPage = () => {
+  const { t } = useTranslation()
   const { id = "" } = useParams()
   const { data, isLoading, isError, error } = useForwardContract(id)
   const transition = useTransitionForwardContract(id)
@@ -91,18 +100,18 @@ const AdminForwardContractDetailPage = () => {
   const run = async (payload: AdminTransitionPayload) => {
     if (DESTRUCTIVE.includes(payload.to)) {
       const ok = await prompt({
-        title: TRANSITION_LABEL[payload.to],
-        description: "Esta acción no se puede deshacer.",
-        confirmText: "Confirmar",
-        cancelText: "Volver",
+        title: t(`forwardContracts.transitions.${payload.to}`),
+        description: t("forwardContracts.actions.irreversible"),
+        confirmText: t("forwardContracts.actions.confirm"),
+        cancelText: t("forwardContracts.actions.back"),
       })
       if (!ok) return
     }
     try {
       await transition.mutateAsync(payload)
-      toast.success("Contrato actualizado")
+      toast.success(t("forwardContracts.actions.updated"))
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "No se pudo actualizar")
+      toast.error(e instanceof Error ? e.message : t("forwardContracts.actions.updateError"))
     }
   }
 
@@ -118,7 +127,7 @@ const AdminForwardContractDetailPage = () => {
             <div>
               <Heading>{contract.product?.title}</Heading>
               <Text size="small" className="text-ui-fg-subtle">
-                {contract.seller?.name} para {buyerName(contract)}
+                {t("forwardContracts.sellerForBuyer", { seller: contract.seller?.name, buyer: buyerName(contract) })}
               </Text>
             </div>
             <ContractStatusBadge status={contract.status} />
@@ -134,7 +143,7 @@ const AdminForwardContractDetailPage = () => {
                   isLoading={transition.isPending && transition.variables?.to === to}
                   data-testid={`forward-contract-transition-${to}`}
                 >
-                  {TRANSITION_LABEL[to]}
+                  {t(`forwardContracts.transitions.${to}`)}
                 </Button>
               ))}
             </div>

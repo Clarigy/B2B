@@ -1,4 +1,5 @@
 import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import { Button, Container, Heading, Text } from "@medusajs/ui"
 import { DocumentText } from "@medusajs/icons"
@@ -16,35 +17,62 @@ import {
 } from "../../lib/forward-contracts"
 
 export const config: RouteConfig = {
-  label: "Contratos a futuro",
+  label: "forwardContracts.domain",
+  translationNs: "translation",
   icon: DocumentText,
   rank: 3,
 }
 
+const Breadcrumb = () => {
+  const { t } = useTranslation()
+  return <>{t("forwardContracts.domain")}</>
+}
+
 export const handle = {
-  breadcrumb: () => "Contratos a futuro",
+  breadcrumb: () => <Breadcrumb />,
 }
 
 const PAGE_SIZE = 20
 const columnHelper = createColumnHelper<ForwardContract>()
 
-const useColumns = () =>
-  useMemo(
+// Lee el idioma al pintar la celda, para que números y fechas cambien al cambiar de idioma.
+const Localized = ({ render }: { render: (lng: string) => string }) => {
+  const { i18n } = useTranslation()
+  return <>{render(i18n.language)}</>
+}
+
+const useColumns = () => {
+  const { t } = useTranslation()
+  return useMemo(
     () => [
-      columnHelper.accessor((c) => c.product?.title ?? "-", { id: "product", header: "Producto" }),
-      columnHelper.accessor((c) => buyerName(c), { id: "buyer", header: "Comprador" }),
-      columnHelper.accessor((c) => `${formatNumber(c.quantity)} ${c.unit}`, { id: "quantity", header: "Cantidad" }),
-      columnHelper.accessor((c) => formatMoney(c.total_amount, c.currency_code), { id: "total", header: "Valor pactado" }),
-      columnHelper.accessor((c) => formatDate(c.harvest_window_end), { id: "harvest", header: "Cosecha hasta" }),
+      columnHelper.accessor((c) => c.product?.title ?? "-", { id: "product", header: t("forwardContracts.columns.product") }),
+      columnHelper.accessor((c) => buyerName(c), { id: "buyer", header: t("forwardContracts.columns.buyer") }),
+      columnHelper.accessor("quantity", {
+        cell: ({ row }) => <Localized render={(l) => `${formatNumber(row.original.quantity, l)} ${row.original.unit}`} />,
+        id: "quantity",
+        header: t("forwardContracts.columns.quantity"),
+      }),
+      columnHelper.accessor("total_amount", {
+        cell: ({ row }) => <Localized render={(l) => formatMoney(row.original.total_amount, l, row.original.currency_code)} />,
+        id: "total",
+        header: t("forwardContracts.columns.total"),
+      }),
+      columnHelper.accessor("harvest_window_end", {
+        cell: ({ row }) => <Localized render={(l) => formatDate(row.original.harvest_window_end, l)} />,
+        id: "harvest",
+        header: t("forwardContracts.columns.harvestUntil"),
+      }),
       columnHelper.accessor("status", {
-        header: "Estado",
+        header: t("forwardContracts.columns.status"),
         cell: ({ getValue }) => <ContractStatusBadge status={getValue()} />,
       }),
     ],
-    []
+    [t]
   )
+}
 
 const ForwardContractsPage = () => {
+  const { t } = useTranslation()
   const { data, isLoading, isError, error } = useForwardContracts()
   const columns = useColumns()
   const contracts = data?.forward_contracts ?? []
@@ -64,13 +92,13 @@ const ForwardContractsPage = () => {
       <Container className="divide-y p-0">
         <div className="flex items-center justify-between px-6 py-4">
           <div>
-            <Heading>Contratos a futuro</Heading>
+            <Heading>{t("forwardContracts.domain")}</Heading>
             <Text size="small" className="text-ui-fg-subtle">
-              Cosechas vendidas por adelantado, con precio y fecha de entrega pactados.
+              {t("forwardContracts.vendorSubtitle")}
             </Text>
           </div>
           <Button size="small" variant="secondary" asChild data-testid="forward-contracts-create-button">
-            <Link to="create">Nuevo contrato</Link>
+            <Link to="create">{t("forwardContracts.newContract")}</Link>
           </Button>
         </div>
         <_DataTable
@@ -81,7 +109,7 @@ const ForwardContractsPage = () => {
           isLoading={isLoading}
           pagination
           navigateTo={(row) => `/forward-contracts/${row.id}`}
-          noRecords={{ message: "Aún no hay contratos. Crea el primero con Nuevo contrato." }}
+          noRecords={{ message: t("forwardContracts.noRecordsVendor") }}
         />
       </Container>
     </SingleColumnPage>
