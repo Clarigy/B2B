@@ -1,0 +1,86 @@
+import { MedusaError, MedusaService } from "@medusajs/framework/utils"
+import ForwardContract from "./models/forward-contract"
+import ContractEvent from "./models/contract-event"
+
+type Status = (typeof import("./models/forward-contract").CONTRACT_STATUSES)[number]
+
+// Transiciones permitidas del ciclo de vida.
+export const TRANSITIONS: Record<Status, Status[]> = {
+  proposed: ["accepted", "cancelled"],
+  accepted: ["advance_paid", "cancelled"],
+  advance_paid: ["in_progress", "defaulted"],
+  in_progress: ["delivered", "defaulted"],
+  delivered: ["settled"],
+  settled: [],
+  cancelled: [],
+  defaulted: [],
+}
+
+export type TransitionInput = {
+  to: Status
+  actor?: string
+  note?: string
+  delivered_quantity?: number
+  quality_adjustment_pct?: number
+}
+
+class ForwardContractModuleService extends MedusaService({
+  ForwardContract,
+  ContractEvent,
+}) {
+  static amounts(c: { quantity: number; price_per_unit: any; advance_percentage: number }) {
+    const total = Number(c.quantity) * Number(c.price_per_unit)
+    const advance = Math.round((total * c.advance_percentage) / 100)
+    return { total, advance }
+  }
+
+  static settlement(c: any, delivered: number, qualityPct: number) {
+    const gross = delivered * Number(c.price_per_unit)
+    const final_amount = Math.round(gross * (1 + qualityPct / 100))
+    const { advance } = ForwardContractModuleService.amounts(c)
+    return { final_amount, balance_due: final_amount - advance }
+  }
+
+  async transition(id: string, input: TransitionInput) {
+    const contract = await this.retrieveForwardContract(id)
+    const from = contract.status as Status
+    if (!TRANSITIONS[from].includes(input.to)) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `Transición no permitida: ${from} -> ${input.to}`
+      )
+    }
+    const update: Record<string, unknown> = { id, status: input.to }
+    let data: Record<string, unknown> | null = null
+
+    if (input.to === "delivered") {
+      if (input.delivered_quantity == null) {
+        throw new MedusaError(MedusaError.Types.INVALID_DATA, "delivered_quantity es obligatorio al entregar")
+      }
+      const q = input.quality_adjustment_pct ?? 0
+      const s = ForwardContractModuleService.settlement(contract, input.delivered_quantity, q)
+      Object.assign(update, {
+        delivered_quantity: input.delivered_quantity,
+        quality_adjustment_pct: q,
+        final_amount: s.final_amount,
+      })
+      data = s
+    }
+    if (input.to === "advance_paid") {
+      data = ForwardContractModuleService.amounts(contract)
+    }
+
+    const updated = await this.updateForwardContracts(update)
+    await this.createContractEvents({
+      contract_id: id,
+      from_status: from,
+      to_status: input.to,
+      actor: input.actor ?? null,
+      note: input.note ?? null,
+      data,
+    })
+    return updated
+  }
+}
+
+export default ForwardContractModuleService
