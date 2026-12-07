@@ -1,3 +1,5 @@
+import type { Reputation } from "./trust"
+
 export type RequestStatus = "open" | "awarded" | "closed" | "cancelled"
 export type ProposalStatus = "pending" | "accepted" | "rejected" | "withdrawn"
 
@@ -16,6 +18,7 @@ export type RequestProposal = {
   created_at: string
   total_amount: number
   seller?: { id: string; name: string }
+  seller_reputation?: Reputation
 }
 
 export type PurchaseRequest = {
@@ -35,7 +38,7 @@ export type PurchaseRequest = {
   delivery_location: string
   expires_at: string | null
   created_at: string
-  customer?: { id: string; email: string; employee?: { company?: { name: string } } }
+  customer?: { id: string; alias?: string; reputation?: Reputation; email?: string; employee?: { company?: { name: string } } }
   product?: { id: string; title: string } | null
   proposals: RequestProposal[]
 }
@@ -57,4 +60,4 @@ export const PROPOSAL_STATUS_COLOR: Record<ProposalStatus, BadgeColor> = {
 }
 
 export const requestBuyerName = (r: PurchaseRequest) =>
-  r.customer?.employee?.company?.name ?? r.customer?.email ?? "-"
+  r.customer?.alias ?? r.customer?.employee?.company?.name ?? r.customer?.email ?? "-"

@@ -1,5 +1,6 @@
 import { model } from "@medusajs/framework/utils"
 import ContractEvent from "./contract-event"
+import EscrowEntry from "./escrow-entry"
 
 export const CONTRACT_STATUSES = [
   "proposed",      // el productor ofrece / el comprador propone
@@ -32,14 +33,25 @@ const ForwardContract = model
     delivered_quantity: model.number().nullable(),
     quality_adjustment_pct: model.float().nullable(),
     final_amount: model.bigNumber().nullable(),
+    // Comisión escalonada: se fija al crear el contrato según la recurrencia de la pareja.
+    commission_rate: model.float().nullable(),
+    commission_tier: model.text().nullable(),
+    commission_amount: model.bigNumber().nullable(),
+    seller_payout: model.bigNumber().nullable(),
     metadata: model.json().nullable(),
     events: model.hasMany(() => ContractEvent, { mappedBy: "contract" }),
+    escrow_entries: model.hasMany(() => EscrowEntry, { mappedBy: "contract" }),
   })
-  .cascades({ delete: ["events"] })
+  .cascades({ delete: ["events", "escrow_entries"] })
   .indexes([
     { on: ["seller_id"], where: "deleted_at IS NULL" },
     { on: ["customer_id"], where: "deleted_at IS NULL" },
     { on: ["status"], where: "deleted_at IS NULL" },
   ])
+
+// Desde aquí el contrato está aceptado y con el anticipo en garantía: se revelan
+// identidad y datos de contacto de la contraparte.
+export const CONTACT_REVEAL_STATUSES = ["advance_paid", "in_progress", "delivered", "settled", "defaulted"] as const
+export const isContactRevealed = (status: string) => (CONTACT_REVEAL_STATUSES as readonly string[]).includes(status)
 
 export default ForwardContract

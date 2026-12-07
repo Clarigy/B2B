@@ -1,3 +1,5 @@
+import type { ContactCard, ContractCommission, Escrow, Reputation, ServiceRequest } from "./trust"
+
 export type ContractStatus =
   | "proposed"
   | "accepted"
@@ -40,6 +42,14 @@ export type ForwardContract = {
   allowed_transitions: ContractStatus[]
   seller?: { id: string; name: string }
   customer?: { id: string; email: string; employee?: { company?: { name: string } } }
+  contact_revealed?: boolean
+  commission?: ContractCommission
+  escrow?: Escrow
+  services?: ServiceRequest[]
+  seller_reputation?: Reputation
+  buyer_reputation?: Reputation
+  seller_contact?: ContactCard | null
+  buyer_contact?: ContactCard | null
   product?: { id: string; title: string }
   events?: ContractEvent[]
 }

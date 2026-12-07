@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { TermsGate } from "../../components/trust/terms-gate"
 import { Link } from "react-router-dom"
 import { Button, Container, Heading, Text } from "@medusajs/ui"
 import { DocumentText } from "@medusajs/icons"
@@ -89,6 +90,7 @@ const ForwardContractsPage = () => {
 
   return (
     <SingleColumnPage hasOutlet>
+      <TermsGate />
       <Container className="divide-y p-0">
         <div className="flex items-center justify-between px-6 py-4">
           <div>

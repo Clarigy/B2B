@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { queryKeysFactory } from "@mercurjs/dashboard-shared"
 import { client } from "../../lib/client"
+import { notifyModeration } from "../../lib/trust"
 import type { PurchaseRequest } from "../../lib/purchase-requests"
 
 export const purchaseRequestKeys = queryKeysFactory("purchase_requests")
@@ -42,7 +43,10 @@ export const useCreateProposal = (requestId: string) => {
   return useMutation({
     mutationFn: (payload: CreateProposalPayload) =>
       client.vendor.purchaseRequests.$id.proposals.mutate({ $id: requestId, ...payload }),
-    onSuccess: () => invalidate(requestId),
+    onSuccess: (res) => {
+      notifyModeration(res)
+      invalidate(requestId)
+    },
   })
 }
 

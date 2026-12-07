@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { queryKeysFactory } from "@mercurjs/dashboard-shared"
 import { client } from "../../lib/client"
 import type { ContractStatus, ForwardContract } from "../../lib/forward-contracts"
+import type { CommissionInfo, Reputation } from "../../lib/trust"
+import { notifyModeration } from "../../lib/trust"
 
 export const forwardContractKeys = queryKeysFactory("forward_contracts")
 
@@ -36,7 +38,10 @@ export const useForwardContract = (id: string) =>
 export const useForwardContractBuyers = () =>
   useQuery({
     queryKey: ["forward_contract_buyers"],
-    queryFn: () => client.vendor.forwardContractBuyers.query(),
+    queryFn: async () =>
+      (await client.vendor.forwardContractBuyers.query()) as {
+        buyers: { customer_id: string; alias: string; reputation: Reputation; commission: CommissionInfo }[]
+      },
   })
 
 export const useSellerProducts = () =>
@@ -62,7 +67,10 @@ export const useCreateForwardContract = () => {
   const invalidate = useInvalidate()
   return useMutation({
     mutationFn: (payload: CreateForwardContractPayload) => client.vendor.forwardContracts.mutate(payload),
-    onSuccess: () => invalidate(),
+    onSuccess: (res) => {
+      notifyModeration(res)
+      invalidate()
+    },
   })
 }
 
@@ -83,6 +91,9 @@ export const useAddForwardContractNote = (id: string) => {
   const invalidate = useInvalidate()
   return useMutation({
     mutationFn: (note: string) => client.vendor.forwardContracts.$id.notes.mutate({ $id: id, note }),
-    onSuccess: () => invalidate(id),
+    onSuccess: (res) => {
+      notifyModeration(res)
+      invalidate(id)
+    },
   })
 }

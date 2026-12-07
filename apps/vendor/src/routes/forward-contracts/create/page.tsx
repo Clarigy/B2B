@@ -135,6 +135,7 @@ const CreateForwardContractForm = () => {
                         </Select.Content>
                       </Select>
                     </Form.Control>
+                    <Form.Hint>{t("trust.buyerHint")}</Form.Hint>
                     <Form.ErrorMessage />
                   </Form.Item>
                 )}
@@ -153,7 +154,11 @@ const CreateForwardContractForm = () => {
                         <Select.Content>
                           {(buyers?.buyers ?? []).map((b) => (
                             <Select.Item key={b.customer_id} value={b.customer_id}>
-                              {b.company_name ?? b.email}
+                              {t("trust.buyerOption", {
+                                alias: b.alias,
+                                level: t(`trust.reputation.levels.${b.reputation.level}`),
+                                rate: b.commission.rate,
+                              })}
                             </Select.Item>
                           ))}
                         </Select.Content>

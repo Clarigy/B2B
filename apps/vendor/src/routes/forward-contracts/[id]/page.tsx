@@ -14,6 +14,15 @@ import {
   ContractTermsSection,
 } from "../../../components/forward-contracts/contract-sections"
 import { buyerName, type ContractStatus } from "../../../lib/forward-contracts"
+import {
+  CommissionEscrowSection,
+  ContactSection,
+  ReputationSection,
+  ServicesSection,
+} from "../../../components/trust/trust-sections"
+import { useRequestService } from "../../../hooks/api/trust"
+
+const SERVICE_OPEN: ContractStatus[] = ["accepted", "advance_paid", "in_progress", "delivered"]
 
 const Breadcrumb = () => {
   const { t } = useTranslation()
@@ -32,6 +41,7 @@ const ForwardContractDetailPage = () => {
   const { data, isLoading, isError, error } = useForwardContract(id)
   const transition = useTransitionForwardContract(id)
   const addNote = useAddForwardContractNote(id)
+  const requestService = useRequestService(id)
   const prompt = usePrompt()
 
   if (isError) throw error
@@ -89,8 +99,27 @@ const ForwardContractDetailPage = () => {
         </Container>
         <ContractTermsSection contract={contract} />
         <ContractAmountsSection contract={contract} />
+        {contract.commission && contract.escrow && (
+          <CommissionEscrowSection
+            commission={contract.commission}
+            escrow={contract.escrow}
+            currency={contract.currency_code}
+          />
+        )}
       </TwoColumnPage.Main>
       <TwoColumnPage.Sidebar>
+        <ContactSection
+          title={t("trust.contact.buyerHeading")}
+          contact={contract.counterparty_contact}
+          revealed={!!contract.contact_revealed}
+        />
+        <ReputationSection title={t("trust.reputation.buyerHeading")} reputation={contract.counterparty_reputation} />
+        <ServicesSection
+          services={contract.services ?? []}
+          canRequest={SERVICE_OPEN.includes(contract.status)}
+          onRequest={(type, notes) => requestService.mutateAsync({ type, notes })}
+          isRequesting={requestService.isPending}
+        />
         <ContractHistorySection
           contract={contract}
           onAddNote={(note) => addNote.mutateAsync(note)}

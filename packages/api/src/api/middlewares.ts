@@ -13,9 +13,42 @@ import {
   VendorCreateForwardContract,
   VendorTransitionForwardContract,
 } from "./vendor/forward-contracts/validators"
+import { AdminUpdateServiceRequest, CreateServiceRequest } from "./utils/service-requests"
+import { StoreTransitionForwardContract } from "./store/forward-contracts/validators"
 
 export default defineMiddlewares({
   routes: [
+    // Contratos y términos de uso del comprador: debe haber iniciado sesión.
+    {
+      matcher: "/store/forward-contracts*",
+      method: "ALL",
+      middlewares: [authenticate("customer", ["session", "bearer"])],
+    },
+    {
+      matcher: "/store/terms*",
+      method: "ALL",
+      middlewares: [authenticate("customer", ["session", "bearer"])],
+    },
+    {
+      matcher: "/store/forward-contracts/:id/transition",
+      method: ["POST"],
+      middlewares: [validateAndTransformBody(StoreTransitionForwardContract)],
+    },
+    {
+      matcher: "/store/forward-contracts/:id/services",
+      method: ["POST"],
+      middlewares: [validateAndTransformBody(CreateServiceRequest)],
+    },
+    {
+      matcher: "/vendor/forward-contracts/:id/services",
+      method: ["POST"],
+      middlewares: [validateAndTransformBody(CreateServiceRequest)],
+    },
+    {
+      matcher: "/admin/service-requests/:id",
+      method: ["POST"],
+      middlewares: [validateAndTransformBody(AdminUpdateServiceRequest)],
+    },
     // Cotizaciones: el comprador debe haber iniciado sesión.
     {
       matcher: "/store/quotes*",

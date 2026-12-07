@@ -1,4 +1,5 @@
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
+import { maskCustomer } from "./trust"
 
 const FIELDS = [
   "id", "status", "seller_id", "customer_id", "cart_id", "draft_order_id", "order_change_id", "created_at", "updated_at",
@@ -7,7 +8,10 @@ const FIELDS = [
   "messages.id", "messages.text", "messages.author_type", "messages.author_id", "messages.item_id", "messages.created_at",
 ]
 
-/** Cotizaciones con el pedido en vista previa (precios ya ajustados por el vendedor). */
+/**
+ * Cotizaciones con el pedido en vista previa (precios ya ajustados por el vendedor).
+ * Si se filtra por vendedor (panel del vendedor), el comprador aparece con alias hasta que acepta.
+ */
 export const loadQuotes = async (scope: any, filters: Record<string, unknown>, withPreview = false) => {
   const query = scope.resolve(ContainerRegistrationKeys.QUERY)
   const orderModule = scope.resolve(Modules.ORDER)
@@ -32,8 +36,10 @@ export const loadQuotes = async (scope: any, filters: Record<string, unknown>, w
         original_unit_price: Number(i.detail?.unit_price ?? i.raw_unit_price?.value ?? i.unit_price),
         subtotal: Number(i.quantity) * Number(i.unit_price),
       }))
+      const vendorView = filters.seller_id != null && q.status !== "accepted"
       return {
         ...q,
+        customer: vendorView ? maskCustomer(q.customer ?? { id: q.customer_id }) : q.customer,
         currency_code,
         total: items.reduce((s: number, i: any) => s + i.subtotal, 0),
         item_count: items.length,

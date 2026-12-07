@@ -3,6 +3,7 @@ import { Button, Container, Heading, StatusBadge, Text } from "@medusajs/ui"
 import { SectionRow } from "@mercurjs/dashboard-shared"
 import { Link } from "react-router-dom"
 import { formatDate, formatMoney, formatNumber } from "../../lib/forward-contracts"
+import { ReputationBadge } from "../trust/trust-sections"
 import {
   PROPOSAL_STATUS_COLOR,
   REQUEST_STATUS_COLOR,
@@ -39,6 +40,12 @@ export const RequestDetailsSection = ({ request }: { request: PurchaseRequest })
         <Heading level="h2">{t("purchaseRequests.sections.details")}</Heading>
       </div>
       <SectionRow title={t("purchaseRequests.fields.buyer")} value={requestBuyerName(request)} />
+      {request.customer?.reputation && (
+        <SectionRow
+          title={t("trust.reputation.buyerHeading")}
+          value={<ReputationBadge reputation={request.customer.reputation} />}
+        />
+      )}
       <SectionRow title={t("purchaseRequests.fields.product")} value={request.product?.title ?? "-"} />
       <SectionRow title={t("purchaseRequests.fields.quantity")} value={qty(request.quantity)} />
       <SectionRow title={t("purchaseRequests.fields.remaining")} value={qty(request.remaining_quantity)} />
