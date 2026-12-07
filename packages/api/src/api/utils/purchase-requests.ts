@@ -1,5 +1,7 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import PurchaseRequestModuleService from "../../modules/purchase-request/service"
+import { maskCustomer } from "./trust"
+import { loadReputations } from "./reputation"
 
 export const REQUEST_FIELDS = [
   "id",
@@ -54,6 +56,8 @@ export const presentRequest = (r: any, viewer: Viewer) => {
     viewer.kind === "vendor" ? all.filter((p) => p.seller_id === viewer.seller_id) : all
   return {
     ...r,
+    // El cultivador ve al comprador por un alias: sin nombre, correo ni empresa.
+    customer: viewer.kind === "vendor" ? maskCustomer(r.customer ?? { id: r.customer_id }) : r.customer,
     remaining_quantity: PurchaseRequestModuleService.remaining(r),
     proposal_count: all.filter((p) => p.status !== "withdrawn").length,
     proposals: proposals.map((p) => ({
@@ -65,4 +69,19 @@ export const presentRequest = (r: any, viewer: Viewer) => {
 
 export const assertRequestFound = (r: unknown, id: string) => {
   if (!r) throw new MedusaError(MedusaError.Types.NOT_FOUND, `Necesidad ${id} no encontrada`)
+}
+
+/** Agrega la reputación de la contraparte: del comprador para el cultivador, de cada cultivador para el comprador. */
+export const withReputation = async (scope: any, requests: any[], viewer: Viewer) => {
+  if (viewer.kind === "vendor") {
+    const reps = await loadReputations(scope, "customer", requests.map((r) => r.customer_id))
+    return requests.map((r) => ({ ...r, customer: { ...r.customer, reputation: reps[r.customer_id] } }))
+  }
+  const reps = await loadReputations(
+    scope, "seller", requests.flatMap((r) => (r.proposals ?? []).map((p: any) => p.seller_id))
+  )
+  return requests.map((r) => ({
+    ...r,
+    proposals: (r.proposals ?? []).map((p: any) => ({ ...p, seller_reputation: reps[p.seller_id] })),
+  }))
 }

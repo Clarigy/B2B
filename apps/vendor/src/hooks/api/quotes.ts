@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { queryKeysFactory } from "@mercurjs/dashboard-shared"
 import { client } from "../../lib/client"
 import type { Quote } from "../../lib/quotes"
+import { notifyModeration } from "../../lib/trust"
 
 export const quoteKeys = queryKeysFactory("quotes")
 
@@ -54,6 +55,9 @@ export const useQuoteMessage = (id: string) => {
   const onSuccess = useInvalidate(id)
   return useMutation({
     mutationFn: (text: string) => client.vendor.quotes.$id.messages.mutate({ $id: id, text }),
-    onSuccess,
+    onSuccess: (res) => {
+      notifyModeration(res)
+      onSuccess()
+    },
   })
 }

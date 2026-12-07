@@ -1,6 +1,6 @@
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { assertRequestFound, presentRequest, REQUEST_FIELDS } from "../../../utils/purchase-requests"
+import { assertRequestFound, presentRequest, REQUEST_FIELDS, withReputation } from "../../../utils/purchase-requests"
 
 export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
@@ -10,5 +10,6 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
     filters: { id: req.params.id, customer_id: req.auth_context.actor_id },
   })
   assertRequestFound(request, req.params.id)
-  res.json({ purchase_request: presentRequest(request, { kind: "customer" }) })
+  const [presented] = await withReputation(req.scope, [presentRequest(request, { kind: "customer" })], { kind: "customer" })
+  res.json({ purchase_request: presented })
 }

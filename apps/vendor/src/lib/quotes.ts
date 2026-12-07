@@ -27,7 +27,7 @@ export type Quote = {
   created_at: string
   updated_at: string
   seller?: { id: string; name: string }
-  customer?: { id: string; email: string; company_name: string | null }
+  customer?: { id: string; alias?: string; email?: string; company_name?: string | null }
   items?: QuoteItem[]
   messages: QuoteMessage[]
 }
@@ -40,4 +40,5 @@ export const QUOTE_STATUS_COLOR: Record<QuoteStatus, "green" | "red" | "blue" | 
   merchant_rejected: "grey",
 }
 
-export const quoteBuyerName = (q: Quote) => q.customer?.company_name ?? q.customer?.email ?? "-"
+export const quoteBuyerName = (q: Quote) =>
+  q.customer?.alias ?? q.customer?.company_name ?? q.customer?.email ?? "-"

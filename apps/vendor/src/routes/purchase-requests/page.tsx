@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { TermsGate } from "../../components/trust/terms-gate"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { MagnifyingGlass } from "@medusajs/icons"
 import { createColumnHelper } from "@tanstack/react-table"
@@ -95,6 +96,7 @@ const PurchaseRequestsPage = () => {
 
   return (
     <SingleColumnPage hasOutlet>
+      <TermsGate />
       <Container className="divide-y p-0">
         <div className="px-6 py-4">
           <Heading>{t("purchaseRequests.domain")}</Heading>

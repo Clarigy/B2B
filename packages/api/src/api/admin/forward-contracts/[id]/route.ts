@@ -1,6 +1,6 @@
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { assertFound, CONTRACT_DETAIL_FIELDS, withComputed } from "../../../utils/forward-contracts"
+import { assertFound, CONTRACT_DETAIL_FIELDS, presentContract } from "../../../utils/forward-contracts"
 
 export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse<{ forward_contract: any }>) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
@@ -10,5 +10,5 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse<{
     filters: { id: req.params.id },
   })
   assertFound(contract, req.params.id)
-  res.json({ forward_contract: withComputed(contract, "admin") })
+  res.json({ forward_contract: await presentContract(req.scope, contract, "admin") })
 }

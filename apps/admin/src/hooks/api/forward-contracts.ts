@@ -10,6 +10,7 @@ export type AdminTransitionPayload = {
   note?: string
   delivered_quantity?: number
   quality_adjustment_pct?: number
+  escrow_resolution?: "refund_buyer" | "release_seller"
 }
 
 export const useForwardContracts = () =>

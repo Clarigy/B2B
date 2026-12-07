@@ -248,5 +248,137 @@
       "rejectConfirm": "The buyer will see that you can't fulfil this request. This can't be undone.",
       "rejectDone": "Quote rejected"
     }
+  },
+  "trust": {
+    "buyerOption": "{{alias}} · {{level}} · {{rate}}% fee",
+    "buyerHint": "Buyers appear under an alias. Their identity and contact details are shared once the contract is accepted and the advance is held in escrow.",
+    "reputation": {
+      "buyerHeading": "Buyer reputation",
+      "sellerHeading": "Producer reputation",
+      "levels": {
+        "new": "New",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold"
+      },
+      "settledShort": "{{count}} settled",
+      "settled": "Settled contracts",
+      "defaulted": "Defaults",
+      "active": "Active contracts",
+      "completion": "Completion rate",
+      "onTime": "On-time deliveries",
+      "quality": "Average quality adjustment",
+      "volume": "Settled volume",
+      "hint": "Built only from contracts made on the platform."
+    },
+    "contact": {
+      "buyerHeading": "Buyer contact",
+      "sellerHeading": "Producer contact",
+      "revealed": "Visible",
+      "protected": "Protected",
+      "name": "Company",
+      "person": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "lockedHint": "Contact details are shown once the contract is accepted and the advance is in escrow. Until then, talk through the contract notes."
+    },
+    "commission": {
+      "estimated": "Estimated fee ({{rate}}%)",
+      "charged": "Fee charged ({{rate}}%)",
+      "payout": "Net payout to producer",
+      "payoutEstimated": "Estimated net payout to producer",
+      "tier": "Loyalty tier",
+      "tiers": {
+        "new": "New relationship",
+        "recurring": "Recurring",
+        "frequent": "Frequent",
+        "partner": "Partner"
+      }
+    },
+    "escrow": {
+      "heading": "Escrow and fee",
+      "description": "Contract money is held in escrow and released to the producer once delivery is verified.",
+      "deposited": "Deposited by buyer",
+      "held": "Held in escrow now",
+      "released": "Released to producer",
+      "refunded": "Refunded to buyer",
+      "types": {
+        "deposit": "Deposit",
+        "release": "Producer payout",
+        "refund": "Refund",
+        "commission": "Fee"
+      }
+    },
+    "services": {
+      "heading": "Platform services",
+      "description": "Transport, harvest credit and insurance, available only for contracts on the platform.",
+      "placeholder": "Details for the operator (optional)",
+      "request": {
+        "logistics": "Request transport",
+        "credit": "Request credit",
+        "insurance": "Request insurance"
+      },
+      "types": {
+        "logistics": "Transport",
+        "credit": "Harvest credit",
+        "insurance": "Harvest insurance"
+      },
+      "status": {
+        "requested": "Requested",
+        "in_review": "In review",
+        "offered": "Offered",
+        "active": "Active",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "requested": "Request sent to the operator",
+      "error": "Could not send the request",
+      "none": "No requests yet.",
+      "provider": "Partner",
+      "operatorNote": "Operator note",
+      "save": "Save",
+      "saved": "Request updated"
+    },
+    "terms": {
+      "heading": "Accept the terms of use to trade",
+      "description": "They include the non-circumvention clause: deals with counterparties you met here stay on the platform. Until you accept, you can't send proposals, contracts or quotes.",
+      "version": "Version {{version}}",
+      "read": "Read terms",
+      "hide": "Hide",
+      "accept": "I accept the terms",
+      "accepted": "Terms accepted",
+      "error": "Could not accept the terms"
+    },
+    "violations": {
+      "domain": "Contact alerts",
+      "subtitle": "Attempts to share phones, emails, addresses or links. Alert at {{threshold}} or more within {{days}} days.",
+      "account": "Account",
+      "type": "Type",
+      "recent": "Recent",
+      "total": "Total",
+      "kinds": "What they tried to share",
+      "last": "Last attempt",
+      "alert": "Alert",
+      "seller": "Producer",
+      "customer": "Buyer",
+      "none": "No attempts recorded.",
+      "inReview": "In review",
+      "ok": "Normal",
+      "evidence": "Recent evidence",
+      "original": "Original text",
+      "kindNames": {
+        "phone": "Phone",
+        "email": "Email",
+        "url": "Link",
+        "address": "Address",
+        "social": "Social or messaging"
+      }
+    },
+    "escrowResolution": {
+      "label": "If a default is declared, escrowed funds go to",
+      "refund_buyer": "Refund the buyer",
+      "release_seller": "Pay the producer"
+    }
   }
 }

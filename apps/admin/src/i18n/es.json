@@ -939,5 +939,137 @@
       "rejectConfirm": "El comprador verá que no puedes atender este pedido. No se puede deshacer.",
       "rejectDone": "Cotización rechazada"
     }
+  },
+  "trust": {
+    "buyerOption": "{{alias}} · {{level}} · comisión {{rate}}%",
+    "buyerHint": "Ves a los compradores con un alias. Su identidad y contacto se comparten cuando el contrato está aceptado y con el anticipo en garantía.",
+    "reputation": {
+      "buyerHeading": "Reputación del comprador",
+      "sellerHeading": "Reputación del productor",
+      "levels": {
+        "new": "Nuevo",
+        "bronze": "Bronce",
+        "silver": "Plata",
+        "gold": "Oro"
+      },
+      "settledShort": "{{count}} liquidados",
+      "settled": "Contratos liquidados",
+      "defaulted": "Incumplimientos",
+      "active": "Contratos en curso",
+      "completion": "Cumplimiento",
+      "onTime": "Entregas a tiempo",
+      "quality": "Ajuste promedio por calidad",
+      "volume": "Volumen liquidado",
+      "hint": "Se construye solo con contratos hechos dentro de la plataforma."
+    },
+    "contact": {
+      "buyerHeading": "Contacto del comprador",
+      "sellerHeading": "Contacto del productor",
+      "revealed": "Visible",
+      "protected": "Protegido",
+      "name": "Empresa",
+      "person": "Persona de contacto",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "address": "Dirección",
+      "lockedHint": "Los datos de contacto se muestran cuando el contrato está aceptado y el anticipo está en la cuenta de garantía. Mientras tanto, conversen por las notas del contrato."
+    },
+    "commission": {
+      "estimated": "Comisión estimada ({{rate}}%)",
+      "charged": "Comisión cobrada ({{rate}}%)",
+      "payout": "Pago neto al productor",
+      "payoutEstimated": "Pago neto estimado al productor",
+      "tier": "Tarifa por recurrencia",
+      "tiers": {
+        "new": "Relación nueva",
+        "recurring": "Recurrente",
+        "frequent": "Frecuente",
+        "partner": "Aliado"
+      }
+    },
+    "escrow": {
+      "heading": "Garantía y comisión",
+      "description": "El dinero del contrato se custodia en la cuenta de garantía y se libera al productor cuando la entrega se verifica.",
+      "deposited": "Depositado por el comprador",
+      "held": "En garantía ahora",
+      "released": "Liberado al productor",
+      "refunded": "Devuelto al comprador",
+      "types": {
+        "deposit": "Depósito",
+        "release": "Pago al productor",
+        "refund": "Devolución",
+        "commission": "Comisión"
+      }
+    },
+    "services": {
+      "heading": "Servicios de la plataforma",
+      "description": "Transporte, crédito sobre la cosecha y seguro, disponibles solo para contratos dentro de la plataforma.",
+      "placeholder": "Detalles para el operador (opcional)",
+      "request": {
+        "logistics": "Pedir transporte",
+        "credit": "Pedir crédito",
+        "insurance": "Pedir seguro"
+      },
+      "types": {
+        "logistics": "Transporte",
+        "credit": "Crédito sobre la cosecha",
+        "insurance": "Seguro de cosecha"
+      },
+      "status": {
+        "requested": "Solicitado",
+        "in_review": "En revisión",
+        "offered": "Con oferta",
+        "active": "Activo",
+        "rejected": "Rechazado",
+        "cancelled": "Cancelado"
+      },
+      "requested": "Solicitud enviada al operador",
+      "error": "No se pudo enviar la solicitud",
+      "none": "Aún no hay solicitudes.",
+      "provider": "Aliado",
+      "operatorNote": "Nota del operador",
+      "save": "Guardar",
+      "saved": "Solicitud actualizada"
+    },
+    "terms": {
+      "heading": "Acepta los términos de uso para negociar",
+      "description": "Incluyen la cláusula de no elusión: las operaciones con contrapartes que conociste aquí se hacen dentro de la plataforma. Sin aceptarlos no puedes enviar propuestas, contratos ni cotizaciones.",
+      "version": "Versión {{version}}",
+      "read": "Leer términos",
+      "hide": "Ocultar",
+      "accept": "Acepto los términos",
+      "accepted": "Términos aceptados",
+      "error": "No se pudieron aceptar los términos"
+    },
+    "violations": {
+      "domain": "Alertas de contacto",
+      "subtitle": "Intentos de compartir teléfonos, correos, direcciones o enlaces. Alerta con {{threshold}} o más en {{days}} días.",
+      "account": "Cuenta",
+      "type": "Tipo",
+      "recent": "Recientes",
+      "total": "Total",
+      "kinds": "Qué intentó compartir",
+      "last": "Último intento",
+      "alert": "Alerta",
+      "seller": "Productor",
+      "customer": "Comprador",
+      "none": "Sin intentos registrados.",
+      "inReview": "En revisión",
+      "ok": "Normal",
+      "evidence": "Evidencia reciente",
+      "original": "Texto original",
+      "kindNames": {
+        "phone": "Teléfono",
+        "email": "Correo",
+        "url": "Enlace",
+        "address": "Dirección",
+        "social": "Red social o mensajería"
+      }
+    },
+    "escrowResolution": {
+      "label": "Si se declara incumplimiento, lo que está en garantía va a",
+      "refund_buyer": "Devolver al comprador",
+      "release_seller": "Pagar al productor"
+    }
   }
 }

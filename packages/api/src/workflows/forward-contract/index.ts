@@ -32,7 +32,13 @@ const createContractStep = createStep(
   async (input: CreateForwardContractInput, { container }) => {
     const svc: ForwardContractModuleService = container.resolve(FORWARD_CONTRACT_MODULE)
     const { actor, ...data } = input
-    const contract = await svc.createForwardContracts(data as any)
+    // La tarifa queda fija desde el inicio: las partes saben qué comisión pagarán.
+    const tier = await svc.commissionForPair(input.seller_id, input.customer_id)
+    const contract = await svc.createForwardContracts({
+      ...data,
+      commission_rate: tier.rate,
+      commission_tier: tier.tier,
+    } as any)
     await svc.createContractEvents({
       contract_id: contract.id,
       from_status: null,

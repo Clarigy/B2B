@@ -40,6 +40,16 @@ El comprador publica una necesidad (`POST /store/purchase-requests`: producto, c
 
 Basadas en el módulo `quote` del Medusa B2B Starter, adaptado a un marketplace. El comprador pide cotización de su carrito (`POST /store/quotes` con `cart_id`) y se crea una cotización por cada vendedor del carrito, cada una con un pedido borrador que solo tiene los artículos de ese vendedor. El vendedor ajusta precio y cantidad por línea (`POST /vendor/quotes/:id/items/:item_id`), conversa con el comprador y envía o rechaza la cotización. Si el comprador acepta (`POST /store/quotes/:id/accept`), el borrador pasa a pedido pendiente del vendedor, enlazado a sus ofertas, y aparece en su panel de Pedidos. Pendiente: cobro del pedido aceptado y compensación completa si un paso intermedio falla.
 
+## Protección contra la desintermediación
+
+Cinco capas para que comprador y cultivador no se salgan de la plataforma después de conocerse:
+
+1. **Chat mediado con filtro** (`packages/api/src/modules/trust/contact-guard.ts`): oculta teléfonos, correos, enlaces, direcciones colombianas y cuentas de redes o mensajería, también disfrazados ("tres cero cero...", "arroba gmail punto com", "315 555 1234", "Cra 7 No. 32-16"). Deja pasar precios, cantidades, fechas y porcentajes. Se aplica a mensajes de cotización, notas de contrato, propuestas, necesidades publicadas y solicitudes de servicio. Cada intento queda registrado con el texto original como evidencia; con 3 intentos en 30 días se emite `trust.contact_violation.alert` y la cuenta aparece "En revisión" en el panel admin (**Alertas de contacto**, `GET /admin/contact-violations`).
+2. **Identidad revelada al pagar**: el cultivador ve al comprador como "Comprador #XXXX" en el tablero, las cotizaciones, los contratos y la lista de compradores. Empresa, correo, teléfono y dirección de la contraparte aparecen solo cuando el contrato está aceptado y con el anticipo en garantía (`advance_paid` en adelante). El comprador ve los datos del cultivador con la misma regla (`GET /store/forward-contracts/:id`).
+3. **Valor que no existe por fuera**: libro de garantía (escrow) por contrato con depósitos, liberación al cultivador, devoluciones y comisión; reputación calculada solo con contratos de la plataforma (liquidados, incumplimientos, entregas a tiempo, ajuste por calidad, nivel Nuevo/Bronce/Plata/Oro); y solicitudes de transporte, crédito sobre la cosecha y seguro atadas a contratos vivos (`POST /vendor|store/forward-contracts/:id/services`, gestión en `POST /admin/service-requests/:id`). El escrow es un libro contable: el movimiento real de dinero depende de la pasarela que se integre.
+4. **Términos de uso con cláusula de no elusión** (`packages/api/src/modules/trust/terms.ts`, borrador para revisión legal): 24 meses, penalidad de 3 veces la comisión eludida. Sin aceptar la versión vigente no se pueden enviar propuestas, crear contratos, enviar cotizaciones, publicar necesidades ni aceptar contratos (`/vendor/terms`, `/store/terms`).
+5. **Comisión escalonada por recurrencia** (`packages/api/src/modules/forward-contract/commission.ts`): 5 % la relación nueva, 4 % desde 3 contratos liquidados con la misma pareja, 3 % desde 6 y 2 % desde 12. La tarifa queda fija al crear el contrato y se cobra al liquidar.
+
 ## Correr en local
 
 Requisitos: Node 22+, Bun, PostgreSQL 13+, Redis.
@@ -67,6 +77,9 @@ Accesos de demostración (solo local): vendedor `cooperativa@alitech.dev` / `sup
 - La lista de compradores que ve el vendedor muestra todas las empresas registradas; decidir si se limita
 - Cobro de los pedidos que nacen de cotizaciones; aprobaciones de compra del B2B Starter
 - Pasarela de pagos colombiana (PSE) y cuenta de garantía para anticipos
+- Comisión escalonada también para pedidos de cotización (hoy usan las reglas de comisión de Mercur, que no distinguen recurrencia)
+- Mercur expone en la tienda correo, teléfono y sitio web del vendedor; ocultarlos si se quiere la misma protección fuera de los contratos
+- Notificar las alertas de contacto por correo o Slack (hoy van al registro y al panel admin)
 - Fijar una versión estable de Mercur (hoy usa `2.4.2-canary.10`)
 
 Documento de arquitectura: ver el doc del proyecto en Claude.

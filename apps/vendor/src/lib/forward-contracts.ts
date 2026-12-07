@@ -1,3 +1,5 @@
+import type { ContactCard, ContractCommission, Escrow, Reputation, ServiceRequest } from "./trust"
+
 export type ContractStatus =
   | "proposed"
   | "accepted"
@@ -39,7 +41,15 @@ export type ForwardContract = {
   balance_due: number | null
   allowed_transitions: ContractStatus[]
   seller?: { id: string; name: string }
-  customer?: { id: string; email: string; employee?: { company?: { name: string } } }
+  // Antes del anticipo en garantía el comprador llega solo con un alias.
+  customer?: { id: string; alias?: string; email?: string; employee?: { company?: { name: string } } }
+  contact_revealed?: boolean
+  commission_rate?: number | null
+  commission?: ContractCommission
+  escrow?: Escrow
+  services?: ServiceRequest[]
+  counterparty_reputation?: Reputation
+  counterparty_contact?: ContactCard | null
   product?: { id: string; title: string }
   events?: ContractEvent[]
 }
@@ -78,4 +88,4 @@ export const formatDateTime = (d: string, lng: string) =>
   new Intl.DateTimeFormat(toLocale(lng), { dateStyle: "medium", timeStyle: "short" }).format(new Date(d))
 
 export const buyerName = (c: ForwardContract) =>
-  c.customer?.employee?.company?.name ?? c.customer?.email ?? "-"
+  c.customer?.alias ?? c.customer?.employee?.company?.name ?? c.customer?.email ?? "-"

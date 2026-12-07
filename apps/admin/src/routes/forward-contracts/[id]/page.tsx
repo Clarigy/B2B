@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useParams } from "react-router-dom"
 import { useTranslation } from "react-i18next"
-import { Button, Container, Heading, Input, Label, Text, toast, usePrompt } from "@medusajs/ui"
+import { Button, Container, Heading, Input, Label, Select, Text, toast, usePrompt } from "@medusajs/ui"
 import { TwoColumnPage, TwoColumnPageSkeleton } from "@mercurjs/dashboard-shared"
 import {
   type AdminTransitionPayload,
@@ -21,6 +21,14 @@ import {
   type ContractStatus,
   type ForwardContract,
 } from "../../../lib/forward-contracts"
+
+import {
+  CommissionEscrowSection,
+  ContactSection,
+  ReputationSection,
+  ServicesManageSection,
+} from "../../../components/trust/trust-sections"
+import { useUpdateService } from "../../../hooks/api/trust"
 
 const Breadcrumb = () => {
   const { t } = useTranslation()
@@ -90,6 +98,8 @@ const AdminForwardContractDetailPage = () => {
   const { data, isLoading, isError, error } = useForwardContract(id)
   const transition = useTransitionForwardContract(id)
   const addNote = useAddForwardContractNote(id)
+  const updateService = useUpdateService(id)
+  const [resolution, setResolution] = useState<"refund_buyer" | "release_seller">("refund_buyer")
   const prompt = usePrompt()
 
   if (isError) throw error
@@ -108,7 +118,9 @@ const AdminForwardContractDetailPage = () => {
       if (!ok) return
     }
     try {
-      await transition.mutateAsync(payload)
+      await transition.mutateAsync(
+        payload.to === "defaulted" ? { ...payload, escrow_resolution: resolution } : payload
+      )
       toast.success(t("forwardContracts.actions.updated"))
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t("forwardContracts.actions.updateError"))
@@ -132,6 +144,22 @@ const AdminForwardContractDetailPage = () => {
             </div>
             <ContractStatusBadge status={contract.status} />
           </div>
+          {buttons.includes("defaulted") && (
+            <div className="flex items-center justify-between gap-x-4 px-6 py-4">
+              <Text size="small" className="text-ui-fg-subtle">
+                {t("trust.escrowResolution.label")}
+              </Text>
+              <Select value={resolution} onValueChange={(v) => setResolution(v as typeof resolution)}>
+                <Select.Trigger className="w-56" data-testid="escrow-resolution">
+                  <Select.Value />
+                </Select.Trigger>
+                <Select.Content>
+                  <Select.Item value="refund_buyer">{t("trust.escrowResolution.refund_buyer")}</Select.Item>
+                  <Select.Item value="release_seller">{t("trust.escrowResolution.release_seller")}</Select.Item>
+                </Select.Content>
+              </Select>
+            </div>
+          )}
           {buttons.length > 0 && (
             <div className="flex flex-wrap items-center justify-end gap-2 px-6 py-4">
               {buttons.map((to) => (
@@ -158,8 +186,23 @@ const AdminForwardContractDetailPage = () => {
         )}
         <ContractTermsSection contract={contract} />
         <ContractAmountsSection contract={contract} />
+        {contract.commission && contract.escrow && (
+          <CommissionEscrowSection
+            commission={contract.commission}
+            escrow={contract.escrow}
+            currency={contract.currency_code}
+          />
+        )}
+        <ServicesManageSection
+          services={contract.services ?? []}
+          onSave={(sid, update) => updateService.mutateAsync({ id: sid, ...update })}
+        />
       </TwoColumnPage.Main>
       <TwoColumnPage.Sidebar>
+        <ContactSection title={t("trust.contact.sellerHeading")} contact={contract.seller_contact} revealed />
+        <ReputationSection title={t("trust.reputation.sellerHeading")} reputation={contract.seller_reputation} />
+        <ContactSection title={t("trust.contact.buyerHeading")} contact={contract.buyer_contact} revealed />
+        <ReputationSection title={t("trust.reputation.buyerHeading")} reputation={contract.buyer_reputation} />
         <ContractHistorySection
           contract={contract}
           onAddNote={(note) => addNote.mutateAsync(note)}

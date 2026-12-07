@@ -21,5 +21,6 @@ export const AdminTransitionForwardContract = z.object({
   note: z.string().optional(),
   delivered_quantity: z.number().nonnegative().optional(),
   quality_adjustment_pct: z.number().min(-100).max(100).optional(),
+  escrow_resolution: z.enum(["refund_buyer", "release_seller"]).optional(),
 })
 export type AdminTransitionForwardContractType = z.infer<typeof AdminTransitionForwardContract>

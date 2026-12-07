@@ -1,6 +1,8 @@
 import { MedusaError, MedusaService } from "@medusajs/framework/utils"
 import ForwardContract from "./models/forward-contract"
 import ContractEvent from "./models/contract-event"
+import EscrowEntry from "./models/escrow-entry"
+import { commissionOn, tierFor } from "./commission"
 
 type Status = (typeof import("./models/forward-contract").CONTRACT_STATUSES)[number]
 
@@ -40,12 +42,32 @@ export type TransitionInput = {
   note?: string
   delivered_quantity?: number
   quality_adjustment_pct?: number
+  // Solo al marcar incumplimiento: a quién va lo que está en garantía.
+  escrow_resolution?: "refund_buyer" | "release_seller"
+}
+
+type EscrowDraft = { type: "deposit" | "release" | "refund" | "commission"; amount: number; note: string }
+
+export const escrowSummary = (entries: { type: string; amount: any }[] = []) => {
+  const sum = (t: string) => entries.filter((e) => e.type === t).reduce((s, e) => s + Number(e.amount), 0)
+  const deposited = sum("deposit")
+  const released = sum("release")
+  const refunded = sum("refund")
+  const commission = sum("commission")
+  return { deposited, released_to_seller: released, refunded_to_buyer: refunded, commission, held: deposited - released - refunded - commission }
 }
 
 class ForwardContractModuleService extends MedusaService({
   ForwardContract,
   ContractEvent,
+  EscrowEntry,
 }) {
+  /** Tarifa que aplica a un contrato nuevo entre esta pareja, según sus contratos liquidados. */
+  async commissionForPair(seller_id: string, customer_id: string) {
+    const [, settled] = await this.listAndCountForwardContracts({ seller_id, customer_id, status: "settled" })
+    return tierFor(settled)
+  }
+
   static amounts(c: { quantity: number; price_per_unit: any; advance_percentage: number }) {
     const total = Number(c.quantity) * Number(c.price_per_unit)
     const advance = Math.round((total * c.advance_percentage) / 100)
@@ -71,6 +93,8 @@ class ForwardContractModuleService extends MedusaService({
     const update: Record<string, unknown> = { id, status: input.to }
     let data: Record<string, unknown> | null = null
 
+    const escrow: EscrowDraft[] = []
+
     if (input.to === "delivered") {
       if (input.delivered_quantity == null) {
         throw new MedusaError(MedusaError.Types.INVALID_DATA, "delivered_quantity es obligatorio al entregar")
@@ -86,6 +110,35 @@ class ForwardContractModuleService extends MedusaService({
     }
     if (input.to === "advance_paid") {
       data = ForwardContractModuleService.amounts(contract)
+      escrow.push({ type: "deposit", amount: data.advance as number, note: "Anticipo depositado en garantía" })
+    }
+    if (input.to === "settled") {
+      // Liquidación: el comprador completa el saldo, se libera al cultivador y se cobra la comisión.
+      const entries = await this.listEscrowEntries({ contract_id: id } as any)
+      const { held } = escrowSummary(entries)
+      const final = Number(contract.final_amount ?? 0)
+      const rate =
+        contract.commission_rate ?? (await this.commissionForPair(contract.seller_id, contract.customer_id)).rate
+      const { commission_amount, seller_payout } = commissionOn(final, rate)
+      if (final > held) escrow.push({ type: "deposit", amount: final - held, note: "Saldo depositado por el comprador" })
+      if (held > final) escrow.push({ type: "refund", amount: held - final, note: "Excedente del anticipo devuelto al comprador" })
+      if (commission_amount > 0) escrow.push({ type: "commission", amount: commission_amount, note: `Comisión de la plataforma (${rate}%)` })
+      if (seller_payout > 0) escrow.push({ type: "release", amount: seller_payout, note: "Pago liberado al cultivador" })
+      Object.assign(update, { commission_rate: rate, commission_amount, seller_payout })
+      data = { final_amount: final, commission_rate: rate, commission_amount, seller_payout }
+    }
+    if (input.to === "defaulted") {
+      const entries = await this.listEscrowEntries({ contract_id: id } as any)
+      const { held } = escrowSummary(entries)
+      const toSeller = input.escrow_resolution === "release_seller"
+      if (held > 0) {
+        escrow.push(
+          toSeller
+            ? { type: "release", amount: held, note: "Garantía ejecutada a favor del cultivador" }
+            : { type: "refund", amount: held, note: "Garantía devuelta al comprador" }
+        )
+      }
+      data = { held, escrow_resolution: toSeller ? "release_seller" : "refund_buyer" }
     }
 
     const updated = await this.updateForwardContracts(update)
@@ -97,6 +150,9 @@ class ForwardContractModuleService extends MedusaService({
       note: input.note ?? null,
       data,
     })
+    if (escrow.length) {
+      await this.createEscrowEntries(escrow.map((e) => ({ ...e, contract_id: id })) as any)
+    }
     return updated
   }
 

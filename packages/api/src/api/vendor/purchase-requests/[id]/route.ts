@@ -1,7 +1,7 @@
 import type { VendorRequest } from "../../../../types/seller-context"
 import { MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
-import { assertRequestFound, presentRequest, REQUEST_FIELDS } from "../../../utils/purchase-requests"
+import { assertRequestFound, presentRequest, REQUEST_FIELDS, withReputation } from "../../../utils/purchase-requests"
 
 export const GET = async (req: VendorRequest, res: MedusaResponse) => {
   const sellerId = req.seller_context!.seller_id
@@ -15,5 +15,7 @@ export const GET = async (req: VendorRequest, res: MedusaResponse) => {
     request &&
     (request.status === "open" || (request.proposals ?? []).some((p: any) => p.seller_id === sellerId))
   assertRequestFound(visible ? request : null, req.params.id)
-  res.json({ purchase_request: presentRequest(request, { kind: "vendor", seller_id: sellerId }) })
+  const viewer = { kind: "vendor" as const, seller_id: sellerId }
+  const [presented] = await withReputation(req.scope, [presentRequest(request, viewer)], viewer)
+  res.json({ purchase_request: presented })
 }

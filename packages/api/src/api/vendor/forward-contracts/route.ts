@@ -2,7 +2,8 @@ import type { VendorRequest } from "../../../types/seller-context"
 import { MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import { createForwardContractWorkflow } from "../../../workflows/forward-contract"
-import { CONTRACT_LIST_FIELDS, withComputed } from "../../utils/forward-contracts"
+import { CONTRACT_LIST_FIELDS, forViewer } from "../../utils/forward-contracts"
+import { assertTermsAccepted, moderationNotice, screenFields } from "../../utils/trust"
 import type { VendorCreateForwardContractType } from "./validators"
 
 type ListResponse = { forward_contracts: any[]; count: number }
@@ -17,7 +18,7 @@ export const GET = async (req: VendorRequest, res: MedusaResponse<ListResponse>)
     pagination: { order: { created_at: "DESC" }, skip: 0, take: 200 },
   })
   res.json({
-    forward_contracts: data.map((c) => withComputed(c, "vendor")),
+    forward_contracts: data.map((c) => forViewer(c, "vendor")),
     count: metadata?.count ?? data.length,
   })
 }
@@ -28,6 +29,7 @@ export const POST = async (
   res: MedusaResponse<{ forward_contract: any }>
 ) => {
   const sellerId = req.seller_context!.seller_id
+  await assertTermsAccepted(req.scope, "seller", sellerId)
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
   const { data: allowed } = await query.graph({
     entity: "product_seller",
@@ -37,8 +39,13 @@ export const POST = async (
   if (!allowed.length) {
     throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "El producto no pertenece a este vendedor")
   }
+  const { body, moderation } = await screenFields(
+    req.scope, req.validatedBody, ["delivery_location", "min_quality", "unit"],
+    { actor_type: "seller", actor_id: sellerId, author_id: req.auth_context.actor_id, seller_id: sellerId,
+      customer_id: req.validatedBody.customer_id, context: "forward_contract" }
+  )
   const { result } = await createForwardContractWorkflow(req.scope).run({
-    input: { ...req.validatedBody, seller_id: sellerId, actor: req.auth_context.actor_id },
+    input: { ...body, seller_id: sellerId, actor: req.auth_context.actor_id },
   })
-  res.status(201).json({ forward_contract: result })
+  res.status(201).json({ forward_contract: result, moderation: moderationNotice(moderation) } as any)
 }
