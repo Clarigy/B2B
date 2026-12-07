@@ -1,5 +1,7 @@
 import { defineMiddlewares } from "@medusajs/medusa"
-import { validateAndTransformBody } from "@medusajs/framework"
+import { authenticate, validateAndTransformBody } from "@medusajs/framework"
+import { StoreCreatePurchaseRequest } from "./store/purchase-requests/validators"
+import { VendorCreateProposal } from "./vendor/purchase-requests/validators"
 import {
   AdminCreateForwardContract,
   AdminTransitionForwardContract,
@@ -12,6 +14,22 @@ import {
 
 export default defineMiddlewares({
   routes: [
+    // Tablero de necesidades: el comprador debe haber iniciado sesión.
+    {
+      matcher: "/store/purchase-requests*",
+      method: "ALL",
+      middlewares: [authenticate("customer", ["session", "bearer"])],
+    },
+    {
+      matcher: "/store/purchase-requests",
+      method: ["POST"],
+      middlewares: [validateAndTransformBody(StoreCreatePurchaseRequest)],
+    },
+    {
+      matcher: "/vendor/purchase-requests/:id/proposals",
+      method: ["POST"],
+      middlewares: [validateAndTransformBody(VendorCreateProposal)],
+    },
     {
       matcher: "/vendor/forward-contracts",
       method: ["POST"],

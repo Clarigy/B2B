@@ -18,6 +18,10 @@ Estado: **prueba de concepto**. Base: [Mercur](https://github.com/mercurjs/mercu
 | `apps/vendor/src/routes/forward-contracts` | Pantallas del vendedor: lista, nuevo contrato, detalle con seguimiento | Propio |
 | `apps/admin/src/routes/forward-contracts` | Pantallas del operador: lista de toda la bolsa, detalle, registro de entrega y liquidación | Propio |
 | `packages/api/src/scripts/seed-agro.ts` | Datos de demostración: cooperativa, compradores y contratos en varios estados | Propio |
+| `packages/api/src/modules/purchase-request` | Tablero de necesidades: el comprador publica lo que necesita y los cultivadores envían propuestas | Propio |
+| `apps/vendor/src/routes/purchase-requests` | Tablero del cultivador: necesidades abiertas, enviar y retirar propuestas | Propio |
+| `apps/admin/src/routes/purchase-requests` | Supervisión del operador: todas las necesidades y propuestas | Propio |
+| `packages/api/src/scripts/seed-demand.ts` | Acceso de los compradores y necesidades abiertas de demostración | Propio |
 | `packages/api/src/scripts/poc-agro.ts` | Escenario de prueba completo (café del Huila) | Propio |
 
 ## Ciclo del contrato forward
@@ -25,6 +29,10 @@ Estado: **prueba de concepto**. Base: [Mercur](https://github.com/mercurjs/mercu
 `proposed → accepted → advance_paid → in_progress → delivered → settled`, con salidas `cancelled` (antes del anticipo) y `defaulted` (después). Cualquier otra transición se rechaza.
 
 Quién puede mover cada estado: el vendedor solo cancela mientras está propuesto e inicia la cosecha después del anticipo; el operador (admin) puede hacer todas las transiciones, incluida la entrega con peso y ajuste por calidad. Ambos pueden agregar notas de seguimiento. Al entregar se calcula el valor final con el ajuste por calidad y el saldo pendiente descontando el anticipo.
+
+## Tablero de necesidades
+
+El comprador publica una necesidad (`POST /store/purchase-requests`: producto, cantidad, calidad, ventana y lugar de entrega, precio objetivo). Los cultivadores la ven en su panel y envían propuestas (`POST /vendor/purchase-requests/:id/proposals`); cada uno ve solo las suyas, nunca los precios de la competencia. Cuando el comprador acepta una (`POST /store/purchase-requests/:id/proposals/:proposal_id/accept`) nace un contrato a futuro ya aceptado. Se permiten entregas parciales de varios cultivadores: la necesidad queda adjudicada cuando se cubre toda la cantidad, y las propuestas pendientes se rechazan.
 
 ## Correr en local
 
@@ -37,6 +45,7 @@ cp .env.template .env   # completar DATABASE_URL, cambiar JWT_SECRET y COOKIE_SE
 ./node_modules/.bin/medusa db:migrate
 ./node_modules/.bin/medusa exec ./src/scripts/seed.ts      # datos de ejemplo de Mercur
 ./node_modules/.bin/medusa exec ./src/scripts/seed-agro.ts # cooperativa y contratos de demostración
+./node_modules/.bin/medusa exec ./src/scripts/seed-demand.ts # acceso de compradores y necesidades abiertas
 ./node_modules/.bin/medusa user -e admin@alitech.dev -p supersecret
 ./node_modules/.bin/medusa develop
 # en otras terminales
@@ -44,14 +53,13 @@ cd apps/vendor && bun run dev   # http://localhost:7001/seller
 cd apps/admin && bun run dev    # http://localhost:7000/dashboard
 ```
 
-Accesos de demostración (solo local): vendedor `cooperativa@alitech.dev` / `supersecret`; operador `admin@alitech.dev` / `supersecret`.
+Accesos de demostración (solo local): vendedor `cooperativa@alitech.dev` / `supersecret`; operador `admin@alitech.dev` / `supersecret`; compradores (API `/store`) `compras@tostadora.dev` y `abastecimiento@chocovalle.dev` / `supersecret`.
 
 ## Pendiente
 
-- Lado del comprador: aceptar contratos desde la tienda (rutas `/store`); hoy el operador marca la aceptación
+- Pantallas del comprador (tienda B2B): hoy publica necesidades y acepta propuestas por la API `/store`
 - La lista de compradores que ve el vendedor muestra todas las empresas registradas; decidir si se limita
-- Textos de los paneles en `i18n` (hoy en español directo en las pantallas)
-- Cotizaciones y aprobaciones del B2B Starter
+- Cotizaciones del B2B Starter adaptadas a varios vendedores; aprobaciones
 - Pasarela de pagos colombiana (PSE) y cuenta de garantía para anticipos
 - Fijar una versión estable de Mercur (hoy usa `2.4.2-canary.10`)
 

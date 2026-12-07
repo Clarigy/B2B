@@ -18,12 +18,16 @@ export const TRANSITIONS: Record<Status, Status[]> = {
 
 // Quién puede hacer cada transición. El operador (admin) puede todas;
 // el vendedor solo las que dependen de él.
-export type ContractActorType = "admin" | "vendor"
+export type ContractActorType = "admin" | "vendor" | "customer"
 export const ACTOR_TRANSITIONS: Record<ContractActorType, Partial<Record<Status, Status[]>>> = {
   admin: TRANSITIONS,
   vendor: {
     proposed: ["cancelled"],
     advance_paid: ["in_progress"],
+  },
+  // El comprador acepta o rechaza lo que le proponen.
+  customer: {
+    proposed: ["accepted", "cancelled"],
   },
 }
 

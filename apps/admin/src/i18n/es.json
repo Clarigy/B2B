@@ -800,5 +800,82 @@
     "imageUploadFailed": "No se pudo subir la imagen",
     "undo": "Deshacer",
     "redo": "Rehacer"
+  },
+  "purchaseRequests": {
+    "domain": "Necesidades de compra",
+    "detail": "Necesidad",
+    "vendorSubtitle": "Lo que buscan los compradores. Envía una propuesta y, si la aceptan, se crea el contrato a futuro.",
+    "adminSubtitle": "Necesidades publicadas por los compradores y las propuestas de los cultivadores.",
+    "noRecordsVendor": "Por ahora no hay necesidades abiertas.",
+    "noRecordsAdmin": "Aún no hay necesidades publicadas.",
+    "fromBuyer": "Publicada por {{buyer}}",
+    "noTargetPrice": "Sin precio objetivo",
+    "pendingHint": "Tienes una propuesta esperando respuesta del comprador. Para cambiarla, retírala y envía una nueva.",
+    "noMyProposals": "Aún no has enviado propuestas para esta necesidad.",
+    "noProposals": "Aún no hay propuestas.",
+    "columns": {
+      "need": "Necesidad",
+      "buyer": "Comprador",
+      "remaining": "Falta / pedido",
+      "targetPrice": "Precio objetivo",
+      "deliverBy": "Entrega hasta",
+      "status": "Estado",
+      "myProposal": "Mi propuesta",
+      "proposals": "Propuestas"
+    },
+    "status": {
+      "open": "Abierta",
+      "awarded": "Adjudicada",
+      "closed": "Cerrada",
+      "cancelled": "Cancelada"
+    },
+    "proposalStatus": {
+      "pending": "Pendiente",
+      "accepted": "Aceptada",
+      "rejected": "Rechazada",
+      "withdrawn": "Retirada"
+    },
+    "sections": {
+      "details": "Detalle de la necesidad",
+      "myProposals": "Mis propuestas",
+      "proposals": "Propuestas recibidas",
+      "summary": "Resumen"
+    },
+    "fields": {
+      "buyer": "Comprador",
+      "product": "Producto",
+      "quantity": "Cantidad pedida",
+      "remaining": "Falta por cubrir",
+      "targetPrice": "Precio objetivo por unidad",
+      "minQuality": "Calidad mínima",
+      "deliveryWindow": "Ventana de entrega",
+      "deliveryLocation": "Lugar de entrega",
+      "expiresAt": "Recibe propuestas hasta",
+      "description": "Descripción",
+      "pricePerUnit": "Precio por unidad",
+      "total": "Total",
+      "advancePct": "Anticipo",
+      "harvestWindow": "Cosecha",
+      "proposalCount": "Propuestas recibidas",
+      "offered": "Cantidad ofrecida"
+    },
+    "actions": {
+      "propose": "Enviar propuesta",
+      "withdraw": "Retirar propuesta",
+      "withdrawConfirm": "El comprador dejará de ver esta propuesta. Podrás enviar otra mientras la necesidad siga abierta.",
+      "withdrawn": "Propuesta retirada",
+      "viewContract": "Ver contrato"
+    },
+    "propose": {
+      "heading": "Enviar propuesta",
+      "description": "{{title}}. Falta por cubrir: {{remaining}}.",
+      "quantity": "Cantidad que ofreces ({{unit}})",
+      "maxRemaining": "No puede superar lo que falta por cubrir ({{remaining}})",
+      "notes": "Notas para el comprador",
+      "notesPlaceholder": "Origen, variedad, certificaciones, condiciones de entrega…",
+      "target": "Precio objetivo del comprador: {{value}}",
+      "submit": "Enviar propuesta",
+      "sent": "Propuesta enviada al comprador"
+    }
   }
 }

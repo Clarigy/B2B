@@ -109,5 +109,82 @@
       "quality": "Quality adjustment (%)",
       "estimate": "Estimated final value {{value}}"
     }
+  },
+  "purchaseRequests": {
+    "domain": "Purchase requests",
+    "detail": "Request",
+    "vendorSubtitle": "What buyers are looking for. Send a proposal and, if they accept it, a forward contract is created.",
+    "adminSubtitle": "Requests posted by buyers and the proposals from growers.",
+    "noRecordsVendor": "There are no open requests right now.",
+    "noRecordsAdmin": "No requests have been posted yet.",
+    "fromBuyer": "Posted by {{buyer}}",
+    "noTargetPrice": "No target price",
+    "pendingHint": "You have a proposal waiting for the buyer's answer. To change it, withdraw it and send a new one.",
+    "noMyProposals": "You haven't sent proposals for this request yet.",
+    "noProposals": "No proposals yet.",
+    "columns": {
+      "need": "Request",
+      "buyer": "Buyer",
+      "remaining": "Remaining / requested",
+      "targetPrice": "Target price",
+      "deliverBy": "Deliver by",
+      "status": "Status",
+      "myProposal": "My proposal",
+      "proposals": "Proposals"
+    },
+    "status": {
+      "open": "Open",
+      "awarded": "Awarded",
+      "closed": "Closed",
+      "cancelled": "Cancelled"
+    },
+    "proposalStatus": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "sections": {
+      "details": "Request details",
+      "myProposals": "My proposals",
+      "proposals": "Proposals received",
+      "summary": "Summary"
+    },
+    "fields": {
+      "buyer": "Buyer",
+      "product": "Product",
+      "quantity": "Requested quantity",
+      "remaining": "Remaining",
+      "targetPrice": "Target price per unit",
+      "minQuality": "Minimum quality",
+      "deliveryWindow": "Delivery window",
+      "deliveryLocation": "Delivery location",
+      "expiresAt": "Accepts proposals until",
+      "description": "Description",
+      "pricePerUnit": "Price per unit",
+      "total": "Total",
+      "advancePct": "Advance",
+      "harvestWindow": "Harvest",
+      "proposalCount": "Proposals received",
+      "offered": "Offered quantity"
+    },
+    "actions": {
+      "propose": "Send proposal",
+      "withdraw": "Withdraw proposal",
+      "withdrawConfirm": "The buyer will no longer see this proposal. You can send another while the request is open.",
+      "withdrawn": "Proposal withdrawn",
+      "viewContract": "View contract"
+    },
+    "propose": {
+      "heading": "Send proposal",
+      "description": "{{title}}. Remaining: {{remaining}}.",
+      "quantity": "Quantity you offer ({{unit}})",
+      "maxRemaining": "Cannot exceed the remaining quantity ({{remaining}})",
+      "notes": "Notes for the buyer",
+      "notesPlaceholder": "Origin, variety, certifications, delivery terms…",
+      "target": "Buyer's target price: {{value}}",
+      "submit": "Send proposal",
+      "sent": "Proposal sent to the buyer"
+    }
   }
 }
